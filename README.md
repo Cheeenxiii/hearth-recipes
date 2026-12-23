@@ -9,7 +9,7 @@ A recipe is a short text file. It says where a project publishes its program, ho
 
 | Recipe | Program | What the player brings |
 |---|---|---|
-| [Diablo](recipes/diablo/recipe.toml) | [DevilutionX](https://github.com/diasurgical/devilutionX) | The game, or its free demo |
+| [Diablo](recipes/diablo/recipe.toml) | [DevilutionX](https://github.com/diasurgical/devilutionX) | The game, or its free demo ([why it is an exception](CONTRIBUTING.md#what-belongs-here)) |
 | [SuperTuxKart](recipes/supertuxkart/recipe.toml) | [SuperTuxKart](https://supertuxkart.net) | Nothing |
 | [The Elder Scrolls III: Morrowind](recipes/morrowind/recipe.toml) | [OpenMW](https://openmw.org) | The game |
 

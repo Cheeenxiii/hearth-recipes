@@ -15,8 +15,8 @@ Not tried for any of them: a graphics card, the frame rate, the sound, a real co
 ## Known limits
 
 - **SuperTuxKart** calls every player "Player": it reads the name from its own file only. Its official build brings an SDL that cannot draw on Wayland, so the recipe adds Arch Linux's.
-- **Morrowind** ended at once in a borderless window of the default size, 800x600. The recipe gives 1920x1080, whatever the screen. It also adds three X libraries of Arch Linux, which the official build needs and does not bring.
+- **Morrowind** ended at once in a borderless window of the default size, 800x600. The recipe gives 1920x1080, whatever the screen. It also adds three X libraries of Arch Linux, which the official build needs and does not bring, and counts on Hearth's image for `libX11` and `libXext`.
 
 ## Withdrawn
 
-- **Doom, Doom II, Freedoom: Phase 1 and Phase 2** used UZDoom's official build. It carries pictures made from those of the original games, in `game_widescreen_gfx.pk3`, whose licence limits them to those games. They need a build without them.
+- **Doom, Doom II, Freedoom: Phase 1 and Phase 2** used UZDoom's official build. Its `game_widescreen_gfx.pk3` holds the original games' own pictures, widened. The `license.md` inside calls them derivative works of the games, and limits them to those games. They need a build without them.

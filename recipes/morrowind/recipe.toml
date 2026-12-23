@@ -1,6 +1,6 @@
 format = 1
 id = "morrowind"
-revision = 1
+revision = 2
 type = "game"
 title = "The Elder Scrolls III: Morrowind"
 version = "0.51.0"

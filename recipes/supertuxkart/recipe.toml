@@ -1,6 +1,6 @@
 format = 1
 id = "supertuxkart"
-revision = 1
+revision = 2
 type = "game"
 title = "SuperTuxKart"
 version = "1.5"

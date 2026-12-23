@@ -9,13 +9,13 @@ A program that is mature, that its project publishes, and that can be used with 
 **Refused**, without exception:
 
 - a program that needs or carries a key, a firmware or an encrypted console program, or that circumvents a protection in any other way;
-- a recipe or a download that holds data of a commercial game, pictures made from its own included, or its code translated by a machine;
+- a recipe or a download that holds data of a commercial game, edited or not, or its code translated by a machine;
 - a recipe that names the files of a console game;
 - an address where the files of a commercial game could be found.
 
 **Exceptions** are for code reconstructed by hand from the original's, which is neither written independently nor released. Each is named here with its reason:
 
-- `diablo`: DevilutionX continues Devilution, whose authors rebuilt the source of the game by hand from its program and from what early versions left readable in it. The project has been public since 2018, asks the player for the game's own files, and forbids any commercial use. No objection of the rights holder is known, which is not a permission: the recipe goes at their first request.
+- `diablo`: DevilutionX continues Devilution, whose authors rebuilt the source of the game by hand, with the help of debugging information its publishers had left in two releases. It asks the player for the game's own files, and its licence allows sharing it only free of charge and for no commercial purpose. Its build also holds pictures that the project's artists drew to continue the game's screens on a wide display; none of the game's own is among them. The rights holder has given no permission that we know of: the recipe goes at their first request.
 
 ## Contested recipes
 
