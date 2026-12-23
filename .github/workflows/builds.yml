@@ -3,8 +3,9 @@ name: Builds
 on:
   pull_request:
     paths: ["builds/**", ".github/workflows/builds.yml"]
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: ["builds/*/version"]
 
 permissions:
   contents: read
@@ -22,21 +23,25 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - id: list
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
-            # <program>-<version>-<build>, on a commit of main
-            named=${GITHUB_REF_NAME%-*}
-            git merge-base --is-ancestor "$GITHUB_SHA" origin/main
-            grep --quiet --fixed-strings " ${named##*-} " "builds/${named%-*}/NOTICE.md"
-            programs=${named%-*}
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            versions=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'builds/*/version')
           else
-            programs=$(cd builds && dirname -- */build.sh)
+            versions=$(git ls-files -- 'builds/*/version')
           fi
-          printf '%s\n' "$programs" | jq --raw-input . | jq --slurp --compact-output . | sed 's/^/programs=/' >> "$GITHUB_OUTPUT"
+          for version in $versions; do
+            # <version of the program>-<number of the build>, the first also in the notice
+            grep --quiet --extended-regexp '^[0-9]+(\.[0-9]+)*-[0-9]+$' "$version"
+            grep --quiet --fixed-strings " $(sed 's/-.*//' "$version") " "${version%/*}/NOTICE.md"
+            basename "${version%/*}"
+          done | jq --raw-input . | jq --slurp --compact-output . | sed 's/^/programs=/' >> "$GITHUB_OUTPUT"
 
   build:
     name: Build
     needs: programs
+    if: needs.programs.outputs.programs != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -62,21 +67,29 @@ jobs:
 
   publish:
     name: Publish
-    if: github.ref_type == 'tag'
-    needs: build
+    if: github.event_name == 'push'
+    needs: [programs, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        program: ${{ fromJSON(needs.programs.outputs.programs) }}
+    env:
+      PROGRAM: ${{ matrix.program }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
+          name: ${{ matrix.program }}
           path: dist
-          merge-multiple: true
       - env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: |
-          tar --extract --zstd --file dist/"${GITHUB_REF_NAME%-*-*}.tar.zst" ./NOTICE.md
-          gh release upload "$GITHUB_REF_NAME" dist/*.tar.zst
-          gh release edit "$GITHUB_REF_NAME" --notes-file NOTICE.md
+          release=$PROGRAM-$(cat "builds/$PROGRAM/version")
+          gh release create "$release" --target "$GITHUB_SHA" --title "$release" \
+            --notes-file "builds/$PROGRAM/NOTICE.md" dist/*.tar.zst
