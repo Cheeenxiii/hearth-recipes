@@ -9,7 +9,7 @@ A program that is mature, that its project publishes, and that can be used with 
 **Refused**, without exception:
 
 - a program that needs or carries a key, a firmware or an encrypted console program, or that circumvents a protection in any other way;
-- a recipe or a download that holds data of a commercial game, edited or not, or its code translated by a machine;
+- a recipe or a download that holds data of a commercial game, edited or not, or its code translated by a machine. A game that its rights holders have released for free is no longer one;
 - a recipe that names the files of a console game;
 - an address where the files of a commercial game could be found.
 
@@ -40,14 +40,15 @@ recipes/example-quest/
 
 ## Build a program
 
-A build of our own is a directory of `builds/`: `build.sh`, `NOTICE.md`, which says what differs from the original, and `patches/`. A change is offered to the project first.
+A build of our own is a directory of `builds/`: `build.sh`, `NOTICE.md` and `patches/`. A change is offered to the project first.
 
 ```sh
 builds/run.sh <program>           # needs docker; writes dist/<program>.tar.zst and its sources
 ```
 
+- `NOTICE.md` names the version, and says what differs from the original and which licences apply.
 - Every source is pinned by its SHA-256, and the tools by a date of the Arch Linux Archive, the one of Hearth's image. Two builds of the same commit give the same bytes.
-- What a program needs and Hearth's image lacks is built with it. Nothing without a clear licence goes in.
+- What a program needs and Hearth's image lacks is built with it. What has no clear licence, or comes from a game, is left out of the program and of the sources published with it.
 - Once the change is merged, the tag `<program>-<version>-<build>` publishes a release with the program and the exact sources of all it holds. The recipe comes after, in a pull request of its own.
 
 ## Check it

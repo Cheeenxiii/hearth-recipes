@@ -12,3 +12,10 @@ path = ["builds/heroes-2/patches/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2010-2026 fheroes2 team", "2026 The hearth-recipes authors"]
 SPDX-License-Identifier = "GPL-2.0-or-later"
+
+# The licence of the free release of the game, copied from it.
+[[annotations]]
+path = ["builds/scummvm/beneath-a-steel-sky.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2003 Revolution Software Ltd"
+SPDX-License-Identifier = "LicenseRef-Beneath-a-Steel-Sky"

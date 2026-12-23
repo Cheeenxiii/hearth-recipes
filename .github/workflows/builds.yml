@@ -10,33 +10,72 @@ permissions:
   contents: read
 
 jobs:
-  try:
+  programs:
+    name: List
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      programs: ${{ steps.list.outputs.programs }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: list
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            # <program>-<version>-<build>, on a commit of main
+            named=${GITHUB_REF_NAME%-*}
+            git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+            grep --quiet --fixed-strings " ${named##*-} " "builds/${named%-*}/NOTICE.md"
+            programs=${named%-*}
+          else
+            programs=$(cd builds && dirname -- */build.sh)
+          fi
+          printf '%s\n' "$programs" | jq --raw-input . | jq --slurp --compact-output . | sed 's/^/programs=/' >> "$GITHUB_OUTPUT"
+
+  build:
     name: Build
-    if: github.event_name == 'pull_request'
+    needs: programs
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        program: [heroes-2, scummvm]
+        program: ${{ fromJSON(needs.programs.outputs.programs) }}
+    env:
+      PROGRAM: ${{ matrix.program }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - run: builds/run.sh ${{ matrix.program }}
+        with:
+          persist-credentials: false
+      - run: builds/run.sh "$PROGRAM"
+      - name: Build again, for the same bytes
+        run: |
+          (cd dist && sha256sum -- *) > sums
+          builds/run.sh "$PROGRAM"
+          (cd dist && sha256sum --check ../sums)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.program }}
+          path: dist/
 
   publish:
     name: Publish
-    if: github.event_name == 'push'
+    if: github.ref_type == 'tag'
+    needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Build the program that the tag names
-        run: builds/run.sh "${GITHUB_REF_NAME%-*-*}"
-      - name: Publish it with its sources
-        env:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+      - env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
-            --notes-file "builds/${GITHUB_REF_NAME%-*-*}/NOTICE.md" dist/*.tar.zst
+          tar --extract --zstd --file dist/"${GITHUB_REF_NAME%-*-*}.tar.zst" ./NOTICE.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file NOTICE.md dist/*.tar.zst

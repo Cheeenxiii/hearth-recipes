@@ -1,3 +1,10 @@
+Subject: Use a controller on the desktop
+Date: 2026-12-23
+
+fheroes2 has the code to be played with a controller, and turns it on only for
+the PlayStation Vita and the Nintendo Switch. A console that runs the Linux
+build needs it too. Not offered to the project yet.
+
 diff --git a/src/engine/core.cpp b/src/engine/core.cpp
 index d50ca80..f477303 100644
 --- a/src/engine/core.cpp
