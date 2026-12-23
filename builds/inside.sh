@@ -82,6 +82,12 @@ licences() {
     cp --parents --target-directory="$output/licences/$name" "$@"
 }
 
+# licence_texts IDENTIFIER...: publishes the text of licences that a source names without giving it.
+licence_texts() {
+    local name
+    for name in "$@"; do cp "/usr/share/licenses/spdx/$name.txt" "$output/licences"; done
+}
+
 # shared_libraries SONAME...: puts built libraries in lib/, beside the program.
 shared_libraries() {
     local name

@@ -7,6 +7,7 @@ install_tools gettext wayland wayland-protocols libxkbcommon mesa libglvnd pipew
 sdl2
 zlib
 ogg_vorbis_flac
+sndfile
 fluidsynth
 library sdl2-mixer https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.2/SDL2_mixer-2.8.2.tar.gz \
     938dff531d00ace2296557a6599abe6f34599e2f34f0a4a08a397e2ccac8b8f7 \
