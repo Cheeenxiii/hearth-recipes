@@ -1,0 +1,61 @@
+format = 1
+id = "morrowind"
+revision = 1
+type = "game"
+title = "The Elder Scrolls III: Morrowind"
+version = "0.51.0"
+network = false
+licence = "GPL-3.0-or-later"
+sources = "https://gitlab.com/OpenMW/openmw/-/tree/openmw-0.51.0"
+build = "official"
+
+exec = ["{program}/openmw.x86_64"]
+
+[[download]]
+url = "https://github.com/OpenMW/openmw/releases/download/openmw-0.51.0/openmw-0.51.0-Linux-64Bit.tar.gz"
+size = 94444356
+sha256 = "a39459e6adad06163eb0ffd4d80229e13aec8748211c3dfd5bf95c204ae68f0b"
+kind = "tar"
+unpacked = 400000000
+root = "openmw-0.51.0-Linux-64Bit"
+
+# X libraries the program is linked with and does not bring.
+[[download]]
+url = "https://archive.archlinux.org/packages/l/libxrandr/libxrandr-1.5.5-1-x86_64.pkg.tar.zst"
+size = 28139
+sha256 = "49d3a3596311477f8ad2e1735dae612013118802822f21ce22886f65103dd899"
+kind = "tar"
+unpacked = 100000
+root = "usr/lib"
+into = "lib-extra"
+
+[[download]]
+url = "https://archive.archlinux.org/packages/l/libxinerama/libxinerama-1.1.6-1-x86_64.pkg.tar.zst"
+size = 10229
+sha256 = "7a91e2e649d9b24946b2b8088c3d7f70fa0673a96d3bae80497f403e57fb7654"
+kind = "tar"
+unpacked = 60000
+root = "usr/lib"
+into = "lib-extra"
+
+[[download]]
+url = "https://archive.archlinux.org/packages/l/libxrender/libxrender-0.9.13-1-x86_64.pkg.tar.zst"
+size = 30862
+sha256 = "893571a9e101faf7a8d3fbdb13a76513236e6ceffd7c2229721bcc53e957b9a4"
+kind = "tar"
+unpacked = 120000
+root = "usr/lib"
+into = "lib-extra"
+
+[[file]]
+id = "original"
+label = { en = "The folder of your copy of Morrowind, with Morrowind.ini", fr = "Le dossier de votre copie de Morrowind, avec Morrowind.ini" }
+folder_with = "Morrowind.ini"
+
+[prepare]
+exec = ["{program}/hearth-prepare", "{file:original}"]
+space = 10000000
+
+[environment]
+LD_LIBRARY_PATH = "{program}/lib-extra:{program}/lib"
+OSG_LIBRARY_PATH = "{program}/lib"

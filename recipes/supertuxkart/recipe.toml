@@ -1,0 +1,80 @@
+format = 1
+id = "supertuxkart"
+revision = 1
+type = "game"
+title = "SuperTuxKart"
+version = "1.5"
+network = false
+licence = "GPL-3.0-or-later AND CC-BY-SA-4.0 AND CC-BY-SA-3.0 AND CC-BY-4.0 AND CC-BY-3.0 AND CC0-1.0 AND OFL-1.1"
+sources = "https://github.com/supertuxkart/stk-code/tree/1.5"
+build = "official"
+
+exec = ["{program}/bin/supertuxkart", "--fullscreen"]
+
+[[download]]
+url = "https://github.com/supertuxkart/stk-code/releases/download/1.5/SuperTuxKart-1.5-linux-x86_64.tar.gz"
+size = 735211939
+sha256 = "57090b6c2163eb691f20104ae9712204acbb4e8341059dee0a5ff5315efc401b"
+kind = "tar"
+unpacked = 1100000000
+root = "SuperTuxKart-1.5-linux-x86_64"
+
+# The archive's own SDL cannot draw on Wayland. These two are loaded before it.
+[[download]]
+url = "https://archive.archlinux.org/packages/s/sdl2-compat/sdl2-compat-2.32.76-1-x86_64.pkg.tar.zst"
+size = 479229
+sha256 = "a3b401eab376522d7c67b1cfd7b76180c597f4382403ab7b6d10174ebfd75873"
+kind = "tar"
+unpacked = 4000000
+root = "usr/lib"
+into = "lib-extra"
+
+[[download]]
+url = "https://archive.archlinux.org/packages/s/sdl3/sdl3-3.4.22-1-x86_64.pkg.tar.zst"
+size = 1801657
+sha256 = "09d49da766bbf1481b461f9214c0849177fe9511dc5c5701b6f3e7956425ccdf"
+kind = "tar"
+unpacked = 8000000
+root = "usr/lib"
+into = "lib-extra"
+
+[environment]
+LD_LIBRARY_PATH = "{program}/lib-extra:{program}/lib"
+SUPERTUXKART_DATADIR = "{program}"
+SUPERTUXKART_ASSETS_DIR = "{program}/data/"
+
+# The game accelerates and brakes with the face buttons at first, and keeps its
+# own changes by the name of the controller.
+[[action]]
+name = { en = "Accelerate", fr = "Accélérer" }
+sends = ["north"]
+at = "r2"
+
+[[action]]
+name = { en = "Brake", fr = "Freiner" }
+sends = ["west"]
+at = "l2"
+
+[[action]]
+name = { en = "Use the item", fr = "Utiliser l'objet" }
+sends = ["east"]
+
+[[action]]
+name = { en = "Look back", fr = "Regarder derrière" }
+sends = ["south"]
+
+[[action]]
+name = { en = "Nitro", fr = "Nitro" }
+sends = ["l1"]
+
+[[action]]
+name = { en = "Drift", fr = "Déraper" }
+sends = ["r1"]
+
+[[action]]
+name = { en = "Rescue", fr = "Retour en piste" }
+sends = ["select"]
+
+[[action]]
+name = { en = "Pause", fr = "Pause" }
+sends = ["start"]

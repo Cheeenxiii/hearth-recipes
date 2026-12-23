@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<players version="1" >
+    <current player="Player"/>
+    <player name="Player" guest="0" use-frequency="1"
+            icon-filename=""
+            unique-id="1" saved-session="0"
+            saved-user="0" saved-token=""
+            last-online-name="" last-was-online="0"
+            remember-password="0"
+            default-kart-color="0">
+    </player>
+</players>

@@ -1,0 +1,28 @@
+format = 1
+id = "doom"
+revision = 1
+type = "game"
+title = "Doom"
+version = "5.0.4"
+network = false
+licence = "GPL-3.0-or-later"
+sources = "https://github.com/UZDoom/UZDoom/tree/5.0.4"
+build = "official"
+
+exec = ["{program}/usr/bin/uzdoom", "-iwad", "{file:original}", "+vid_fullscreen", "1"]
+
+[[download]]
+url = "https://github.com/UZDoom/UZDoom/releases/download/5.0.4/Linux-UZDoom-Release-x86_64.AppImage"
+size = 40454648
+sha256 = "b96eb14442581212600408bc6e37b9a3fa809515383a6ba1a88e749deda94543"
+kind = "appimage"
+unpacked = 150000000
+
+[[file]]
+id = "original"
+label = { en = "Your copy of Doom (DOOM.WAD)", fr = "Votre copie de Doom (DOOM.WAD)" }
+names = ["DOOM.WAD"]
+
+# Where the engine finds its own data, uzdoom.pk3; it ends at once without it.
+[environment]
+DOOMWADDIR = "{program}/usr/share/games/uzdoom"

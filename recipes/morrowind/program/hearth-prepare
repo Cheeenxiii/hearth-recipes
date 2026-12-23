@@ -1,0 +1,15 @@
+#!/bin/sh
+# Turns the settings of the player's copy into those of the engine, and lists the add-ons it has.
+set -eu
+copy=$1
+cfg=$HOME/.config/openmw/openmw.cfg
+mkdir -p "${cfg%/*}"
+: > "$cfg"
+/run/hearth/program/openmw-iniimporter --ini "$copy/Morrowind.ini" --cfg "$cfg"
+printf 'data="%s/Data Files"\n' "$copy" >> "$cfg"
+for addon in Morrowind Tribunal Bloodmoon; do
+    if [ -f "$copy/Data Files/$addon.esm" ]; then
+        echo "content=$addon.esm" >> "$cfg"
+    fi
+done
+grep -q '^content=Morrowind.esm' "$cfg" || { echo "This folder does not hold Morrowind." >&2; exit 1; }

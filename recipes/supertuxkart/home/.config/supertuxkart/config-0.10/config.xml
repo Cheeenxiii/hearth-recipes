@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<stkconfig version="8" >
+    <enable_internet value="2" />
+    <Video fullscreen="true" />
+</stkconfig>
