@@ -38,7 +38,7 @@ fetch woof https://deb.debian.org/debian/pool/main/w/woof-doom/woof-doom_16.0.0%
     base/all-all/chexdeh.lmp base/chex2.wad/dehacked.lmp demotest
 patch --strip=1 --input=/builds/woof/patches/0001-leave-out-the-texts-of-chex-quest.patch
 licences woof COPYING README.md src/r_srgb.h third-party/{*/LICENSE,libebur128/COPYING,base64/README}
-licence_texts CC0-1.0 CC-BY-3.0 CC-BY-SA-4.0
+licence_texts CC0-1.0 CC-BY-3.0 CC-BY-SA-3.0 CC-BY-SA-4.0
 cp /LICENSE "$output/licences/GPL-3.0-or-later.txt"
 cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$prefix" -DWITH_XMP=OFF -DWITH_DISCORD_RPC=OFF
 cmake --build build --target woof woof-base

@@ -51,13 +51,22 @@ name, and a new date when it is replaced. Not offered to the project yet.
  
  ConResource::ConResource(void *pSpData, uint32 pNSprites, uint32 pCurSprite, uint16 pX, uint16 pY, uint32 pText, uint8 pOnClick, OSystem *system, uint8 *screen) {
  	_spriteData = (DataFileHeader *)pSpData;
-@@ -1961,6 +1970,9 @@
+@@ -1919,6 +1928,8 @@
+ 		} else if (_action == kSkyActionConfirm) { // enter pressed
+ 			// Note: The original engine code does not allow an empty string for a save name
+ 			// but it does allow a series of blank spaces as a name.
++			if (allowSave)
++				dirtyBufStr = saveName(dirtyBufStr);
+ 			if (dirtyBufStr != "") {
+ 				clickRes = handleClick(lookList[0]);
+ 				if (!_controlPanel) //game state was destroyed
+@@ -1960,6 +1971,9 @@
+ 
  				if (_mouseClicked && lookList[cnt]->_onClick) {
  					_mouseClicked = false;
- 
++
 +					if (lookList[cnt]->_onClick == SAVE_A_GAME)
 +						dirtyBufStr = saveName(dirtyBufStr);
-+
+ 
  					if (lookList[cnt]->_onClick != SAVE_A_GAME
  					    || (lookList[cnt]->_onClick == SAVE_A_GAME && dirtyBufStr != "")) {
- 						// The save button will not animate for an empty string save name
