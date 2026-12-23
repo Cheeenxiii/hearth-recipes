@@ -111,7 +111,8 @@ if [ -d "$output/lib" ]; then patchelf --set-rpath "\$ORIGIN" "$output"/lib/*; f
 check_needed
 install -D --mode=0644 --target-directory="$output" "/builds/$id/NOTICE.md"
 mkdir "$used/builds"
-cp --recursive /builds/*.sh "/builds/$id" /LICENSE "$used/builds"
+cp --recursive /builds/*.sh "/builds/$id" "$used/builds"
+cp /LICENSE "$used"
 archive "$output" "/dist/$id.tar.zst"
 archive "$used" "/dist/$id-sources.tar.zst"
 sha256sum "/dist/$id.tar.zst" "/dist/$id-sources.tar.zst"

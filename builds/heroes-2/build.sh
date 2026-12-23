@@ -6,7 +6,7 @@ install_tools gettext wayland wayland-protocols libxkbcommon mesa libglvnd pipew
 
 sdl2
 zlib
-ogg_vorbis_flac_opus
+ogg_vorbis_flac
 fluidsynth
 library sdl2-mixer https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.2/SDL2_mixer-2.8.2.tar.gz \
     938dff531d00ace2296557a6599abe6f34599e2f34f0a4a08a397e2ccac8b8f7 \
@@ -15,7 +15,8 @@ library sdl2-mixer https://github.com/libsdl-org/SDL_mixer/releases/download/rel
 licences sdl2-mixer LICENSE.txt src/codecs/dr_libs/LICENSE src/codecs/minimp3/LICENSE
 
 fetch fheroes2 https://github.com/ihhub/fheroes2/archive/refs/tags/1.1.18.tar.gz \
-    5ea493f0120962d52ea042ba2f0593417a9643d16102445c2eb6ffc4ada0b4a5 files/timidity
+    5ea493f0120962d52ea042ba2f0593417a9643d16102445c2eb6ffc4ada0b4a5 \
+    files/timidity docs/images/screenshots script/demo
 licences fheroes2 LICENSE LICENSE-ART src/thirdparty/libsmacker/COPYING files/soundfonts/GeneralUser-GS-LICENSE.txt
 cp /LICENSE "$output/licences/GPL-3.0-or-later.txt"
 patch --strip=1 --input=/builds/heroes-2/patches/0001-use-a-controller-on-the-desktop.patch

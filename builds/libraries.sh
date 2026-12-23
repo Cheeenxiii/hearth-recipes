@@ -19,7 +19,7 @@ zlib() {
     licences zlib LICENSE
 }
 
-ogg_vorbis_flac_opus() {
+ogg_vorbis_flac() {
     library ogg https://github.com/xiph/ogg/releases/download/v1.3.6/libogg-1.3.6.tar.xz \
         5c8253428e181840cd20d41f3ca16557a9cc04bad4a3d04cce84808677fa1061
     licences ogg COPYING
@@ -30,13 +30,13 @@ ogg_vorbis_flac_opus() {
         f2c1c76592a82ffff8413ba3c4a1299b6c7ab06c734dee03fd88630485c2b920 \
         -DBUILD_PROGRAMS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_CXXLIBS=OFF -DINSTALL_MANPAGES=OFF
     licences flac COPYING.Xiph
-    library opus https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz \
-        6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
-    licences opus COPYING
 }
 
 # Plays MIDI music with a SoundFont. libsndfile reads the compressed ones.
 fluidsynth() {
+    library opus https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz \
+        6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
+    licences opus COPYING
     library sndfile https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz \
         3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e \
         -DBUILD_PROGRAMS=OFF -DBUILD_EXAMPLES=OFF -DENABLE_MPEG=OFF
