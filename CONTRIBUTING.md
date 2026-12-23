@@ -9,7 +9,7 @@ A program that is mature, that its project publishes, and that can be used with 
 **Refused**, without exception:
 
 - a program that needs or carries a key, a firmware or an encrypted console program, or that circumvents a protection in any other way;
-- a recipe or a download that holds data of a commercial game, edited or not, or its code translated by a machine. A game that its rights holders have released for free is no longer one;
+- a recipe or a download that holds data of a commercial game, edited or not, or its code translated by a machine. The data of a game that its rights holders offer free to everyone and for good, by a public statement, may be downloaded from where they allow it and within their terms, unmodified unless those terms allow sharing changes;
 - a recipe that names the files of a console game;
 - an address where the files of a commercial game could be found.
 

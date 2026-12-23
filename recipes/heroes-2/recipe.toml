@@ -1,21 +1,21 @@
 format = 1
 id = "heroes-2"
-revision = 1
+revision = 2
 type = "game"
 title = "Heroes of Might and Magic II"
 version = "1.1.18"
 network = false
 licence = "GPL-3.0-or-later AND CC-BY-SA-4.0 AND LicenseRef-GeneralUser-GS"
-sources = "https://github.com/Cheeenxiii/hearth-recipes/releases/tag/heroes-2-1.1.18-1"
+sources = "https://github.com/Cheeenxiii/hearth-recipes/releases/tag/heroes-2-1.1.18-2"
 build = "modified"
 builder = "Hearth recipes"
 
 exec = ["{program}/hearth-start", "{language}"]
 
 [[download]]
-url = "https://github.com/Cheeenxiii/hearth-recipes/releases/download/heroes-2-1.1.18-1/heroes-2.tar.zst"
-size = 10642644
-sha256 = "3b587b0ef00d007cac0387494df46b7fbe04ec9db9fd2609b7f7e0ba6fba8192"
+url = "https://github.com/Cheeenxiii/hearth-recipes/releases/download/heroes-2-1.1.18-2/heroes-2.tar.zst"
+size = 10648924
+sha256 = "12296c3ed3fa366a47d601f785ee92c0df880e4e04f19fde44cd3563681136ab"
 kind = "tar"
 unpacked = 40000000
 

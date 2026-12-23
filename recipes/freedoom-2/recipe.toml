@@ -1,0 +1,32 @@
+format = 1
+id = "freedoom-2"
+revision = 2
+type = "game"
+title = "Freedoom: Phase 2"
+version = "0.13.0"
+network = false
+licence = "GPL-3.0-or-later AND CC-BY-3.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND CC0-1.0 AND BSD-3-Clause AND LicenseRef-GeneralUser-GS"
+sources = "https://github.com/Cheeenxiii/hearth-recipes/releases/tag/woof-16.0.0-1"
+build = "modified"
+builder = "Hearth recipes"
+
+exec = ["{program}/woof", "-iwad", "{program}/freedoom/freedoom2.wad"]
+
+[[download]]
+url = "https://github.com/Cheeenxiii/hearth-recipes/releases/download/woof-16.0.0-1/woof.tar.zst"
+size = 36432022
+sha256 = "b75ea5ec8052c5a32c8036be8dc6719333669fe23cf5f2f3b2a7a4d1a180a2c9"
+kind = "tar"
+unpacked = 60000000
+
+[[download]]
+url = "https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip"
+size = 24143781
+sha256 = "3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59"
+kind = "zip"
+unpacked = 70000000
+root = "freedoom-0.13.0"
+into = "freedoom"
+from = "The Freedoom project"
+licence = "BSD-3-Clause"
+sources = "https://github.com/freedoom/freedoom/tree/v0.13.0"
