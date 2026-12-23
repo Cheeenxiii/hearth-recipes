@@ -32,15 +32,19 @@ ogg_vorbis_flac() {
     licences flac COPYING.Xiph
 }
 
-# Plays MIDI music with a SoundFont. libsndfile reads the compressed ones.
-fluidsynth() {
+# Reads sound files. Its arguments are more CMake options.
+sndfile() {
     library opus https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz \
         6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
     licences opus COPYING
     library sndfile https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz \
         3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e \
-        -DBUILD_PROGRAMS=OFF -DBUILD_EXAMPLES=OFF -DENABLE_MPEG=OFF
+        -DBUILD_PROGRAMS=OFF -DBUILD_EXAMPLES=OFF -DENABLE_MPEG=OFF "$@"
     licences sndfile COPYING src/GSM610/COPYRIGHT
+}
+
+# Plays MIDI music with a SoundFont. sndfile reads the compressed ones.
+fluidsynth() {
     library gcem https://github.com/kthohr/gcem/archive/refs/tags/v1.18.0.tar.gz \
         8e71a9f5b62956da6c409dda44b483f98c4a98ae72184f3aa4659ae5b3462e61
     licences gcem LICENSE NOTICE.txt

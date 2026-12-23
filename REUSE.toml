@@ -19,3 +19,9 @@ path = ["builds/scummvm/beneath-a-steel-sky.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "2003 Revolution Software Ltd"
 SPDX-License-Identifier = "LicenseRef-Beneath-a-Steel-Sky"
+
+[[annotations]]
+path = ["builds/uzdoom/patches/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2015-2025 Vitaly Novichkov", "2026 The hearth-recipes authors"]
+SPDX-License-Identifier = "GPL-3.0-or-later"

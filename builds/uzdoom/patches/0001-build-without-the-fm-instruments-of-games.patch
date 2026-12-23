@@ -1,0 +1,20 @@
+Leaves out the instruments that libADLMIDI took from commercial games, with its own option.
+
+--- a/libraries/ZMusic/thirdparty/adlmidi/CMakeLists.txt
++++ b/libraries/ZMusic/thirdparty/adlmidi/CMakeLists.txt
+@@ -9,7 +9,6 @@
+ 	adlmidi_private.cpp
+ 	adlmidi.cpp
+ 	adlmidi_load.cpp
+-	inst_db.cpp
+ 	chips/opal_opl3.cpp
+ 	chips/opal/opal.c
+ 	chips/dosbox/dbopl.cpp
+@@ -51,6 +50,7 @@
+ 	target_compile_definitions(adl PUBLIC -DADLMIDI_DISABLE_YMFM_EMULATOR)
+ endif()
+ 
++target_compile_definitions(adl PUBLIC DISABLE_EMBEDDED_BANKS)
+ target_compile_definitions(adl PRIVATE ADLMIDI_DISABLE_MIDI_SEQUENCER ADLMIDI_ENABLE_OPL2_LLE_EMULATOR ADLMIDI_ENABLE_OPL3_LLE_EMULATOR)
+ 
+ target_include_directories(adl PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
