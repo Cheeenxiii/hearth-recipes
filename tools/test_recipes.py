@@ -76,6 +76,7 @@ class RecipeTest(unittest.TestCase):
             ('en = "Example Quest"', 'en = "Example\\u202eQuest"', "invisible characters"),
             ('names = ["quest.dat"]', 'names = "quest.dat"', "names is not a list"),
             ('names = ["quest.dat"]', 'names = ["quest.dat"]\noptional = "no"', "optional is not true or false"),
+            ('kind = "tar"', 'kind = "tar"\nfrom = "Example"', "needs all of from, licence and sources"),
             ('kind = "tar"', 'kind = ["tar"]', "kind is not one of"),
             ("[[file]]", "[environment]\nNOTIFY_SOCKET = \"x\"\n\n[[file]]", "cannot set NOTIFY_SOCKET"),
             ('build = "official"', 'build = "official"\nenvironment = "x"', "environment is not a table"),
@@ -90,6 +91,18 @@ class RecipeTest(unittest.TestCase):
                 self.write(RECIPE.replace(old, new))
                 with self.refused(reason):
                     recipes.check(self.directory)
+
+    def test_a_download_of_another_publisher(self):
+        publisher = 'kind = "tar"\nfrom = "Example"\nlicence = "MIT"\nsources = "https://example.org/library"'
+        right = RECIPE.replace('kind = "tar"', publisher)
+        self.write(right)
+        recipes.check(self.directory)
+        self.write(right.replace('"MIT"', '"free to use"'))
+        with self.refused("licence is not an SPDX expression"):
+            recipes.check(self.directory)
+        self.write(right.replace("https://example.org/library", "http://example.org/library"))
+        with self.refused("sources is not an https address"):
+            recipes.check(self.directory)
 
     def test_actions(self):
         action = '\n[[action]]\nname = "Jump"\nsends = ["south"]\n'

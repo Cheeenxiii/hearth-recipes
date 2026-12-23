@@ -1,13 +1,14 @@
 format = 1
 id = "supertuxkart"
-revision = 1
+revision = 2
 type = "game"
 title = "SuperTuxKart"
 version = "1.5"
 network = false
 licence = "GPL-3.0-or-later AND CC-BY-SA-4.0 AND CC-BY-SA-3.0 AND CC-BY-4.0 AND CC-BY-3.0 AND CC0-1.0 AND OFL-1.1"
 sources = "https://github.com/supertuxkart/stk-code/tree/1.5"
-build = "official"
+build = "modified"
+builder = "Hearth recipes"
 
 exec = ["{program}/bin/supertuxkart", "--fullscreen"]
 
@@ -19,7 +20,7 @@ kind = "tar"
 unpacked = 1100000000
 root = "SuperTuxKart-1.5-linux-x86_64"
 
-# The archive's own SDL cannot draw on Wayland. These two are loaded before it.
+# The archive's own SDL cannot draw on Wayland. These two are loaded in its place.
 [[download]]
 url = "https://archive.archlinux.org/packages/s/sdl2-compat/sdl2-compat-2.32.76-1-x86_64.pkg.tar.zst"
 size = 479229
@@ -28,6 +29,9 @@ kind = "tar"
 unpacked = 4000000
 root = "usr/lib"
 into = "lib-extra"
+from = "Arch Linux"
+licence = "Zlib"
+sources = "https://gitlab.archlinux.org/archlinux/packaging/packages/sdl2-compat/-/tree/2.32.76-1"
 
 [[download]]
 url = "https://archive.archlinux.org/packages/s/sdl3/sdl3-3.4.22-1-x86_64.pkg.tar.zst"
@@ -37,6 +41,9 @@ kind = "tar"
 unpacked = 8000000
 root = "usr/lib"
 into = "lib-extra"
+from = "Arch Linux"
+licence = "Zlib"
+sources = "https://gitlab.archlinux.org/archlinux/packaging/packages/sdl3/-/tree/3.4.22-1"
 
 [environment]
 LD_LIBRARY_PATH = "{program}/lib-extra:{program}/lib"

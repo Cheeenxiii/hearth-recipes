@@ -2,9 +2,24 @@
 
 ## What belongs here
 
-- A program that is mature, that its project publishes, and that can be used with a controller alone, from its first start to its end.
-- Official builds first. A build of our own only when the official one cannot work on Hearth, with its patches and its sources beside it.
-- Nothing that comes from a commercial game: no file, no picture, no address where one could be found, no program that holds its translated code.
+A program that is mature, that its project publishes, and that can be used with a controller alone, from its first start to its end. Official builds come first. A build of our own is for a program whose official one cannot work on Hearth.
+
+**Accepted**: code written independently of the original game, or released by those who hold its rights.
+
+**Refused**, without exception:
+
+- a program that needs or carries a key, a firmware or an encrypted console program, or that circumvents a protection in any other way;
+- a recipe or a download that holds data of a commercial game, edited or not, or its code translated by a machine;
+- a recipe that names the files of a console game;
+- an address where the files of a commercial game could be found.
+
+**Exceptions** are for code reconstructed by hand from the original's, which is neither written independently nor released. Each is named here with its reason:
+
+- `diablo`: DevilutionX continues Devilution, whose authors rebuilt the source of the game by hand, with the help of debugging information its publishers had left in two releases. It asks the player for the game's own files, and its licence allows sharing it only free of charge and for no commercial purpose. Its build also holds pictures that the project's artists drew to continue the game's screens on a wide display; none of the game's own is among them. The rights holder has given no permission that we know of: the recipe goes at their first request.
+
+## Contested recipes
+
+Whoever holds rights to something a recipe points to can [open an issue](https://github.com/Cheeenxiii/hearth-recipes/issues/new?template=contest.md). The recipe is taken out first and discussed after. The owner of this repository answers for what it lists.
 
 ## Write a recipe
 
@@ -19,6 +34,7 @@ recipes/example-quest/
 
 - Every download names one version. An address whose file changes is refused.
 - The game must open full screen, without a launcher, a question about the network or a name to type.
+- A download that the project does not publish says who does, with its licence and its sources.
 - A line of the recipe whose reason cannot be guessed has a comment that gives it.
 - Raise `revision` with each change to a published recipe.
 

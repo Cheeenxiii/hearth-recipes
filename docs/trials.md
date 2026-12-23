@@ -7,10 +7,6 @@ The controller was tried before the recipes were written, on the same releases l
 | Recipe | Started from the recipe | With the controller, laid out by hand | Not tried |
 |---|---|---|---|
 | `diablo` | Yes, with the free demo | From the title to the village, with a new character | The full game |
-| `freedoom-1` | Yes | A new game: moving, turning, shooting | |
-| `freedoom-2` | Yes, up to the title | | Playing |
-| `doom` | Yes, with Freedoom's file in place of the game's | | The game itself |
-| `doom-2` | No | | Everything |
 | `supertuxkart` | Yes, up to the menu | Menus and driving, in the story mode | A whole race; the actions of the recipe |
 | `morrowind` | Yes, with OpenMW's free template, its files renamed as the game's | Menus, walking and looking, in the template | The game itself and its add-ons |
 
@@ -19,4 +15,8 @@ Not tried for any of them: a graphics card, the frame rate, the sound, a real co
 ## Known limits
 
 - **SuperTuxKart** calls every player "Player": it reads the name from its own file only. Its official build brings an SDL that cannot draw on Wayland, so the recipe adds Arch Linux's.
-- **Morrowind** ended at once in a borderless window of the default size, 800x600. The recipe gives 1920x1080, whatever the screen. It also adds three X libraries of Arch Linux, which the official build needs and does not bring.
+- **Morrowind** ended at once in a borderless window of the default size, 800x600. The recipe gives 1920x1080, whatever the screen. It also adds three X libraries of Arch Linux, which the official build needs and does not bring, and counts on Hearth's image for `libX11` and `libXext`.
+
+## Withdrawn
+
+- **Doom, Doom II, Freedoom: Phase 1 and Phase 2** used UZDoom's official build. Its `game_widescreen_gfx.pk3` holds the original games' own pictures, widened. The `license.md` inside calls them derivative works of the games, and limits them to those games. They need a build without them.
