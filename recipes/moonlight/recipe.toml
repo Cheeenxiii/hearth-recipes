@@ -1,0 +1,24 @@
+format = 1
+id = "moonlight"
+revision = 1
+type = "app"
+title = "Moonlight"
+version = "6.2.0"
+network = true
+licence = "GPL-3.0-only AND Apache-2.0 AND CC-BY-SA-3.0 AND Bitstream-Vera"
+sources = "https://github.com/Cheeenxiii/hearth-recipes/releases/tag/moonlight-6.2.0-1"
+build = "modified"
+builder = "Hearth recipes"
+
+exec = ["{program}/moonlight"]
+
+# Always full screen, without links to a browser.
+[environment]
+HAS_DESKTOP_ENVIRONMENT = "0"
+
+[[download]]
+url = "https://github.com/Cheeenxiii/hearth-recipes/releases/download/moonlight-6.2.0-1/moonlight.tar.zst"
+size = 29766231
+sha256 = "862cd4859e4f4408a0ecb97302c6917ba96f6d7aa3e7b952f522c1aa31086d0e"
+kind = "tar"
+unpacked = 150000000
