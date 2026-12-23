@@ -42,7 +42,8 @@ OPTIONAL = {
     "cover", "network", "builder", "file", "prepare", "environment", "marks", "action", "settings", "shared",
 }
 DOWNLOAD_REQUIRED = {"url", "size", "sha256", "kind"}
-DOWNLOAD_OPTIONAL = {"unpacked", "root", "into", "inner", "name", "executable"}
+DOWNLOAD_OPTIONAL = {"unpacked", "root", "into", "inner", "name", "executable", "from", "licence", "sources"}
+PUBLISHER = {"from", "licence", "sources"}
 MAX_ENTRIES = 65535
 MAX_PACKED = 16 * 1024 * 1024
 MAX_UNPACKED = 64 * 1024 * 1024
@@ -112,6 +113,10 @@ def https(value, where):
     need(parts.scheme == "https" and parts.netloc != "", f"{where} is not an https address: {value}")
 
 
+def licence(value, where):
+    need(isinstance(value, str) and LICENCE.fullmatch(value), f"{where} is not an SPDX expression")
+
+
 def check_download(download, where):
     keys(download, DOWNLOAD_REQUIRED, DOWNLOAD_OPTIONAL, where)
     https(download["url"], f"{where}.url")
@@ -129,6 +134,11 @@ def check_download(download, where):
         need("unpacked" in download, f"{where} lacks unpacked")
         positive(download["unpacked"], f"{where}.unpacked")
         need(not {"name", "executable"} & download.keys(), f"{where} is an archive, with keys of one file")
+    if PUBLISHER & download.keys():
+        need(PUBLISHER <= download.keys(), f"{where} needs all of from, licence and sources, or none")
+        name_text(download["from"], f"{where}.from")
+        licence(download["licence"], f"{where}.licence")
+        https(download["sources"], f"{where}.sources")
     for key in {"root", "into", "inner"} & download.keys():
         plain_path(download[key], f"{where}.{key}")
 
@@ -202,7 +212,7 @@ def check(directory):
     text(recipe["title"], "the title")
     name_text(recipe["version"], "the version")
     boolean(recipe.get("network", False), "network")
-    need(isinstance(recipe["licence"], str) and LICENCE.fullmatch(recipe["licence"]), "the licence is not an SPDX expression")
+    licence(recipe["licence"], "the licence")
     https(recipe["sources"], "sources")
     one_of(recipe["build"], {"official", "rebuilt", "modified"}, "the build")
     need((recipe["build"] == "official") == ("builder" not in recipe), "a build of our own, and no other, has a builder")

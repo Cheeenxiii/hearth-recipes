@@ -10,11 +10,9 @@ A recipe is a short text file. It says where a project publishes its program, ho
 | Recipe | Program | What the player brings |
 |---|---|---|
 | [Diablo](recipes/diablo/recipe.toml) | [DevilutionX](https://github.com/diasurgical/devilutionX) | The game, or its free demo |
-| [Doom](recipes/doom/recipe.toml), [Doom II](recipes/doom-2/recipe.toml) | [UZDoom](https://github.com/UZDoom/UZDoom) | The game |
-| [Freedoom: Phase 1](recipes/freedoom-1/recipe.toml), [Phase 2](recipes/freedoom-2/recipe.toml) | [UZDoom](https://github.com/UZDoom/UZDoom) | Nothing |
 | [SuperTuxKart](recipes/supertuxkart/recipe.toml) | [SuperTuxKart](https://supertuxkart.net) | Nothing |
 | [The Elder Scrolls III: Morrowind](recipes/morrowind/recipe.toml) | [OpenMW](https://openmw.org) | The game |
 
-This repository is a separate project: Hearth neither ships nor suggests these recipes. It is not affiliated with the projects above, nor with the owners of the games. Trademarks belong to their owners.
+Hearth neither ships nor suggests these recipes; the owner of this repository answers for them. [What belongs here](CONTRIBUTING.md#what-belongs-here) says what is accepted and refused, and [how to contest a recipe](CONTRIBUTING.md#contested-recipes). Trademarks belong to their owners, who have no part in this repository.
 
 To add or change a recipe, see [CONTRIBUTING.md](CONTRIBUTING.md). The recipes and the tools are published under the [GPL-3.0-or-later](LICENSE); each recipe names the licence of its program.

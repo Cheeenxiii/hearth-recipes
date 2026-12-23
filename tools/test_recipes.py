@@ -76,6 +76,7 @@ class RecipeTest(unittest.TestCase):
             ('en = "Example Quest"', 'en = "Example\\u202eQuest"', "invisible characters"),
             ('names = ["quest.dat"]', 'names = "quest.dat"', "names is not a list"),
             ('names = ["quest.dat"]', 'names = ["quest.dat"]\noptional = "no"', "optional is not true or false"),
+            ('kind = "tar"', 'kind = "tar"\nfrom = "Example"', "needs all of from, licence and sources"),
             ('kind = "tar"', 'kind = ["tar"]', "kind is not one of"),
             ("[[file]]", "[environment]\nNOTIFY_SOCKET = \"x\"\n\n[[file]]", "cannot set NOTIFY_SOCKET"),
             ('build = "official"', 'build = "official"\nenvironment = "x"', "environment is not a table"),

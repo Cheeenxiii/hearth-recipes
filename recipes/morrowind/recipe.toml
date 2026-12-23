@@ -28,6 +28,9 @@ kind = "tar"
 unpacked = 100000
 root = "usr/lib"
 into = "lib-extra"
+from = "Arch Linux"
+licence = "HPND-sell-variant"
+sources = "https://gitlab.archlinux.org/archlinux/packaging/packages/libxrandr/-/tree/1.5.5-1"
 
 [[download]]
 url = "https://archive.archlinux.org/packages/l/libxinerama/libxinerama-1.1.6-1-x86_64.pkg.tar.zst"
@@ -37,6 +40,9 @@ kind = "tar"
 unpacked = 60000
 root = "usr/lib"
 into = "lib-extra"
+from = "Arch Linux"
+licence = "MIT AND MIT-open-group AND X11"
+sources = "https://gitlab.archlinux.org/archlinux/packaging/packages/libxinerama/-/tree/1.1.6-1"
 
 [[download]]
 url = "https://archive.archlinux.org/packages/l/libxrender/libxrender-0.9.13-1-x86_64.pkg.tar.zst"
@@ -46,6 +52,9 @@ kind = "tar"
 unpacked = 120000
 root = "usr/lib"
 into = "lib-extra"
+from = "Arch Linux"
+licence = "HPND-sell-variant"
+sources = "https://gitlab.archlinux.org/archlinux/packaging/packages/libxrender/-/tree/0.9.13-1"
 
 [[file]]
 id = "original"
