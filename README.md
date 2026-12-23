@@ -2,7 +2,7 @@
 
 Community recipes that let [Hearth](https://github.com/Cheeenxiii/hearth), a game console operating system, install games and apps made by other communities: engines rebuilt for old games, free games, and apps for the living room.
 
-A recipe is a short text file. It says where a project publishes its program, how to start it with a controller alone, and which files the player must bring from their own copy of a game. It holds no program and no game.
+A recipe is a short text file. It says where a project publishes its program, how to start it with a controller alone, and which files the player must bring from their own copy of a game. It holds no game. The few programs whose official build cannot work on Hearth are [built here](CONTRIBUTING.md#build-a-program), and published with their sources.
 
 > [!IMPORTANT]
 > Hearth cannot install recipes yet. These are drafts, laid out and started by hand in a sandbox close to Hearth's. [What was tried](docs/trials.md) says how far each one went.
