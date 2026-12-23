@@ -17,6 +17,7 @@ A recipe is a short text file. It says where a project publishes its program, ho
 | [Freedoom: Phase 1](recipes/freedoom-1/recipe.toml) | [Woof!](https://github.com/fabiangreffrath/woof) | Nothing |
 | [Freedoom: Phase 2](recipes/freedoom-2/recipe.toml) | [Woof!](https://github.com/fabiangreffrath/woof) | Nothing |
 | [Heroes of Might and Magic II](recipes/heroes-2/recipe.toml) | [fheroes2](https://github.com/ihhub/fheroes2) | The game |
+| [Moonlight](recipes/moonlight/recipe.toml) | [Moonlight](https://moonlight-stream.org) | A computer that runs Sunshine |
 | [SuperTuxKart](recipes/supertuxkart/recipe.toml) | [SuperTuxKart](https://supertuxkart.net) | Nothing |
 | [The Elder Scrolls III: Morrowind](recipes/morrowind/recipe.toml) | [OpenMW](https://openmw.org) | The game |
 
