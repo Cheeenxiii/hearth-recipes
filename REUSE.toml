@@ -20,6 +20,12 @@ SPDX-FileCopyrightText = ["1993-2026 The Woof! authors", "2026 The hearth-recipe
 SPDX-License-Identifier = "GPL-2.0-or-later"
 
 [[annotations]]
+path = ["builds/moonlight/patches/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2018-2026 The Moonlight authors", "2026 The hearth-recipes authors"]
+SPDX-License-Identifier = "GPL-3.0-only"
+
+[[annotations]]
 path = ["builds/scummvm/patches/**"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2003-2026 The ScummVM Team", "2026 The hearth-recipes authors"]

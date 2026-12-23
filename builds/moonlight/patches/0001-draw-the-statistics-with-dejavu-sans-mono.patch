@@ -1,0 +1,27 @@
+Subject: Draw the statistics with DejaVu Sans Mono
+Date: 2026-12-23
+
+ModeSeven says that it is freely distributable, and nothing about changes.
+
+--- a/app/resources.qrc
++++ b/app/resources.qrc
+@@ -81,7 +81,7 @@
+     </qresource>
+     <qresource prefix="/data">
+         <file alias="gamecontrollerdb.txt">SDL_GameControllerDB/gamecontrollerdb.txt</file>
+-        <file alias="ModeSeven.ttf">ModeSeven.ttf</file>
++        <file alias="DejaVuSansMono.ttf">DejaVuSansMono.ttf</file>
+         <file alias="egl_nv12.frag">shaders/egl_nv12.frag</file>
+         <file alias="egl_opaque.frag">shaders/egl_opaque.frag</file>
+         <file alias="egl_overlay.frag">shaders/egl_overlay.frag</file>
+--- a/app/streaming/video/overlaymanager.cpp
++++ b/app/streaming/video/overlaymanager.cpp
+@@ -5,7 +5,7 @@
+ 
+ OverlayManager::OverlayManager() :
+     m_Renderer(nullptr),
+-    m_FontData(Path::readDataFile("ModeSeven.ttf"))
++    m_FontData(Path::readDataFile("DejaVuSansMono.ttf"))
+ {
+     memset(m_Overlays, 0, sizeof(m_Overlays));
+ 
