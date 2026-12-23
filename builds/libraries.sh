@@ -8,7 +8,7 @@ sdl2() {
         -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TEST=OFF -DSDL_X11=OFF -DSDL_KMSDRM=OFF -DSDL_WAYLAND_LIBDECOR=OFF \
         -DSDL_ALSA=OFF -DSDL_PULSEAUDIO=OFF -DSDL_JACK=OFF -DSDL_SNDIO=OFF -DSDL_OSS=OFF -DSDL_ESD=OFF \
         -DSDL_LIBUDEV=OFF -DSDL_HIDAPI=OFF -DSDL_DBUS=OFF -DSDL_IBUS=OFF
-    licences sdl2 LICENSE.txt src/video/yuv2rgb/LICENSE
+    licences sdl2 LICENSE.txt src/video/yuv2rgb/LICENSE src/events/imKStoUCS.c
     test "$(grep --count --extended-regexp 'define SDL_(VIDEO_DRIVER_WAYLAND|AUDIO_DRIVER_PIPEWIRE) 1' "$prefix/include/SDL2/SDL_config.h")" = 2
 }
 
@@ -18,7 +18,7 @@ sdl3() {
         -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TESTS=OFF -DSDL_X11=OFF -DSDL_KMSDRM=OFF -DSDL_WAYLAND_LIBDECOR=OFF \
         -DSDL_ALSA=OFF -DSDL_PULSEAUDIO=OFF -DSDL_JACK=OFF -DSDL_SNDIO=OFF -DSDL_OSS=OFF \
         -DSDL_LIBUDEV=OFF -DSDL_HIDAPI=OFF -DSDL_DBUS=OFF -DSDL_IBUS=OFF -DSDL_CAMERA=OFF
-    licences sdl3 LICENSE.txt src/video/yuv2rgb/LICENSE
+    licences sdl3 LICENSE.txt src/video/yuv2rgb/LICENSE src/events/imKStoUCS.c
     grep --quiet 'define SDL_VIDEO_DRIVER_WAYLAND 1' build/include-config-release/build_config/SDL_build_config.h
 }
 
@@ -51,6 +51,8 @@ sndfile() {
         3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e \
         -DBUILD_PROGRAMS=OFF -DBUILD_EXAMPLES=OFF -DENABLE_MPEG=OFF "$@"
     licences sndfile COPYING src/GSM610/COPYRIGHT
+    # Of its ALAC decoder.
+    licence_texts Apache-2.0
 }
 
 # Plays MIDI music with a SoundFont. sndfile reads the compressed ones.

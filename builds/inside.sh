@@ -82,6 +82,12 @@ licences() {
     cp --parents --target-directory="$output/licences/$name" "$@"
 }
 
+# licence_texts IDENTIFIER...: publishes the text of licences that a source names without giving it.
+licence_texts() {
+    local name
+    for name in "$@"; do cp "/usr/share/licenses/spdx/$name.txt" "$output/licences"; done
+}
+
 # shared_libraries SONAME...: puts built libraries in lib/, beside the program.
 shared_libraries() {
     local name
@@ -94,7 +100,7 @@ check_needed() {
     find "$output" -type f -perm /111 | while read -r file; do
         for needed in $(patchelf --print-needed "$file"); do
             case $needed in
-                libc.so.6 | libm.so.6 | libmvec.so.1 | ld-linux-x86-64.so.2) ;;
+                libc.so.6 | libm.so.6 | ld-linux-x86-64.so.2) ;;
                 *) test -f "$output/lib/$needed" || { echo "$file needs $needed" >&2; return 1; } ;;
             esac
         done

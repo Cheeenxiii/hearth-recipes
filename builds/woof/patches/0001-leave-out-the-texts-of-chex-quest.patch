@@ -1,0 +1,58 @@
+Subject: Leave out the texts of Chex Quest
+Date: 2026-12-23
+
+They repeat those of the programs of Chex Quest and Chex Quest 2, which then
+start with the texts of Doom.
+
+--- a/base/CMakeLists.txt
++++ b/base/CMakeLists.txt
+@@ -200,7 +200,6 @@
+ 
+     all-all/animated.lmp
+     all-all/amapdef.json
+-    all-all/chexdeh.lmp
+     all-all/compdb.json
+     all-all/crblack.lmp
+     all-all/crblue.lmp
+@@ -229,7 +228,6 @@
+     chex.wad/umapinfo.lmp
+ 
+     chex2.wad/brghtmps.lmp
+-    chex2.wad/dehacked.lmp
+ 
+     chex-all/brghtmps.lmp
+ 
+--- a/src/d_main.c
++++ b/src/d_main.c
+@@ -2080,13 +2080,12 @@
+   // Start DeHackEd Loading
+   //
+   // Load order:
+-  //  1. Built-in lumps for emulating specific executables, i.e. Chex Quest EXE
+-  //  2. IWAD DEHACKED lumps
+-  //  3. IWAD autoload .deh files
+-  //  4. PWADs DEHACKED lumps
+-  //  5. PWADs autoload .deh files
+-  //  6. CLI parameter files
+-  //  7. Finalize with post-processing, i.e. code pointer validation
++  //  1. IWAD DEHACKED lumps
++  //  2. IWAD autoload .deh files
++  //  3. PWADs DEHACKED lumps
++  //  4. PWADs autoload .deh files
++  //  5. CLI parameter files
++  //  6. Finalize with post-processing, i.e. code pointer validation
+   //
+   // Notes:
+   //  * The above load order matches DSDA-Doom. Both Original MBF and
+@@ -2096,11 +2095,6 @@
+   //    loading DEHACKED lumps.
+   //
+ 
+-  if (gamemission == pack_chex)
+-  {
+-    DEH_LoadLumpByName("CHEXDEH");
+-  }
+-
+   //!
+   // @category mod
+   //
