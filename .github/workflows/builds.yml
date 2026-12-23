@@ -32,15 +32,17 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            versions=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'builds/*/version')
+            files=$(git diff --name-only --no-renames --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- ':(glob)builds/*/version')
           else
-            versions=$(git ls-files -- 'builds/*/version')
+            files=$(git ls-files -- ':(glob)builds/*/build.sh')
           fi
-          for version in $versions; do
+          for file in $files; do
+            program=${file%/*}
             # <version of the program>-<number of the build>, the first also in the notice
-            grep --quiet --extended-regexp '^[0-9]+(\.[0-9]+)*-[0-9]+$' "$version"
-            grep --quiet --fixed-strings " $(sed 's/-.*//' "$version") " "${version%/*}/NOTICE.md"
-            basename "${version%/*}"
+            version=$(cat "$program/version")
+            [[ $version =~ ^[0-9]+(\.[0-9]+)*-[0-9]+$ ]]
+            grep --quiet --fixed-strings " ${version%-*} " "$program/NOTICE.md"
+            basename "$program"
           done | jq --raw-input . | jq --slurp --compact-output . | sed 's/^/programs=/' >> "$GITHUB_OUTPUT"
 
   build:
@@ -96,5 +98,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           release=$PROGRAM-$(cat "builds/$PROGRAM/version")
+          if git ls-remote --exit-code origin "refs/tags/$release"; then
+            echo "$release is already published" >&2
+            exit 1
+          fi
           gh release create "$release" --target "$GITHUB_SHA" --title "$release" \
             --notes-file "builds/$PROGRAM/NOTICE.md" dist/*.tar.zst
