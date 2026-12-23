@@ -2,7 +2,7 @@
 
 Hearth does not install recipes yet. On 2026-12-23, each one was laid out by a script as ADR 0041 says, then started in a sandbox with the mounts of the ADR and part of the packages of Hearth's image of 2026-12-20. Three things differ from Hearth: the pictures were drawn by software, the controller was a simulated Xbox 360 one, and the environment told SDL to use Wayland and to read the controller without the keyboard focus.
 
-The controller was tried before the recipes were written, on the same releases laid out by hand. Started from the recipe, each program was only seen to open.
+For the first three, the controller was tried before the recipes were written, on the same releases laid out by hand. Started from the recipe, they were only seen to open.
 
 | Recipe | Started from the recipe | With the controller, laid out by hand | Not tried |
 |---|---|---|---|
@@ -10,7 +10,13 @@ The controller was tried before the recipes were written, on the same releases l
 | `supertuxkart` | Yes, up to the menu | Menus and driving, in the story mode | A whole race; the actions of the recipe |
 | `morrowind` | Yes, with OpenMW's free template, its files renamed as the game's | Menus, walking and looking, in the template | The game itself and its add-ons |
 
-Not tried for any of them: a graphics card, the frame rate, the sound, a real controller, French, and Hearth itself.
+The next one was started from the recipe, then played with the controller, with the console in French and the sound recorded.
+
+| Recipe | Played | Not tried |
+|---|---|---|
+| `heroes-2` | With the free demo, given an empty `HEROES2.EXE`: the menus, in French, up to a new game | The full game; a whole map |
+
+Not tried for any of them: a graphics card, the frame rate, a real controller, and Hearth itself. For the first three, neither the sound nor French.
 
 ## Known limits
 

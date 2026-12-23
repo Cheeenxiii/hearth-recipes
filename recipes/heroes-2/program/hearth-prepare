@@ -1,0 +1,11 @@
+#!/bin/sh
+# Shows the folders of the player's copy to the engine under the names it looks for.
+set -eu
+copy=$1
+data=$HOME/.local/share/fheroes2
+mkdir -p "$data"
+for name in anim data maps music; do
+    found=$(find "$copy" -maxdepth 2 -type d -iname "$name" | sort | head -n 1)
+    if [ -n "$found" ]; then ln -s "$found" "$data/$name"; fi
+done
+[ -n "$(find "$data/data/" -maxdepth 1 -iname heroes2.agg)" ] || { echo "This folder does not hold the game." >&2; exit 1; }

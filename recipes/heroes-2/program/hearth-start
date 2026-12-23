@@ -1,0 +1,11 @@
+#!/bin/sh
+# The engine reads its language from its settings only, and writes them again when it ends.
+set -eu
+settings=$HOME/.config/fheroes2/fheroes2.cfg
+mkdir -p "${settings%/*}"
+if [ -f "$settings" ]; then
+    sed -i "s/^lang = .*/lang = $1/" "$settings"
+else
+    printf 'fullscreen = on\nfirst time game run = off\nlang = %s\n' "$1" > "$settings"
+fi
+exec /run/hearth/program/fheroes2
