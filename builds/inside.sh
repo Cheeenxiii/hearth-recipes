@@ -11,6 +11,9 @@ output=$work/output
 used=$work/sources
 mkdir -p "$prefix" "$output" "$used"
 
+# The date that a program writes in itself, so that each build gives the same bytes.
+SOURCE_DATE_EPOCH=$(date --utc --date="$SNAPSHOT" +%s)
+export SOURCE_DATE_EPOCH
 export PKG_CONFIG_PATH=$prefix/lib/pkgconfig
 export CMAKE_PREFIX_PATH=$prefix
 export CFLAGS="-O2 -ffile-prefix-map=$work=." CXXFLAGS="-O2 -ffile-prefix-map=$work=."
@@ -26,7 +29,13 @@ install_tools() {
     pacman-key --populate archlinux
     # shellcheck disable=SC2016
     printf 'Server=https://archive.archlinux.org/repos/%s/$repo/os/$arch\n' "$SNAPSHOT" > /etc/pacman.d/mirrorlist
-    pacman -Syyuu --noconfirm --needed gcc make cmake ninja pkgconf patch patchelf "$@"
+    # The archive stops answering at times. What is already downloaded is kept.
+    local pause
+    for pause in 30 60 120 0; do
+        if pacman -Syyuu --noconfirm --needed gcc make cmake ninja pkgconf patch patchelf "$@"; then return; fi
+        sleep "$pause"
+    done
+    return 1
 }
 
 archive() {
@@ -38,7 +47,7 @@ archive() {
 # there. What the patterns match is neither built nor published: the sources of
 # the release then have what is left.
 fetch() {
-    local name=$1 url=$2 sum=$3 download=/sources/$3
+    local name=$1 url=$2 sum=$3 download=/sources/$3 top
     shift 3
     if ! [ -f "$download" ]; then
         curl --fail --silent --show-error --location --proto '=https' --output "$download.partial" "$url"
@@ -48,7 +57,9 @@ fetch() {
     printf '%s  %s\n' "$sum" "$download" | sha256sum --check --quiet
     mkdir "$work/$name"
     cd "$work/$name"
-    tar --extract --strip-components=1 --no-same-owner --file "$download"
+    # Most archives have one directory, which holds the rest.
+    top=$(tar --list --file "$download" | cut --delimiter=/ --fields=1 | sort --unique | wc --lines)
+    tar --extract --strip-components="$((top == 1))" --no-same-owner --file "$download"
     printf '%s\n  from %s\n  SHA-256 %s\n' "$name" "$url" "$sum" >> "$used/SOURCES"
     if [ $# -gt 0 ]; then
         local pattern removed
@@ -74,6 +85,16 @@ library() {
     cmake --install build
 }
 
+# meson_library NAME URL SHA256 [MESON OPTION...]
+meson_library() {
+    local name=$1 url=$2 sum=$3
+    shift 3
+    fetch "$name" "$url" "$sum"
+    meson setup build --buildtype=release --prefix="$prefix" --libdir=lib "$@"
+    meson compile -C build
+    meson install -C build
+}
+
 # licences NAME FILE...: publishes licence files of the source in the current directory with the program.
 licences() {
     local name=$1
@@ -94,13 +115,17 @@ shared_libraries() {
     for name in "$@"; do install -D "$prefix/lib/$name" "$output/lib/$name"; done
 }
 
-# Hearth has the C library, and the client libraries that SDL opens by itself. A program brings the rest.
+# The libraries that Hearth promises to every program (ADR 0041). A program brings the rest.
 check_needed() {
     local file needed
     find "$output" -type f -perm /111 | while read -r file; do
         for needed in $(patchelf --print-needed "$file"); do
             case $needed in
-                libc.so.6 | libm.so.6 | ld-linux-x86-64.so.2) ;;
+                libc.so.6 | libm.so.6 | libresolv.so.2 | libstdc++.so.6 | libgcc_s.so.1 | ld-linux-x86-64.so.2) ;;
+                libwayland-@(client|cursor|egl).so.? | libxkbcommon.so.0 | libpipewire-0.3.so.0) ;;
+                libEGL.so.1 | libGL.so.1 | libOpenGL.so.0 | libGLESv2.so.2 | libvulkan.so.1) ;;
+                libdrm.so.2 | libgbm.so.1 | libva?(-drm|-wayland).so.2) ;;
+                libfontconfig.so.1 | libfreetype.so.6) ;;
                 *) test -f "$output/lib/$needed" || { echo "$file needs $needed" >&2; return 1; } ;;
             esac
         done
@@ -112,8 +137,10 @@ check_needed() {
 # shellcheck source=/dev/null
 . "/builds/$id/build.sh"
 
-find "$output" -type f -perm /111 -exec strip --strip-unneeded {} + -exec patchelf --set-rpath "\$ORIGIN/lib" {} +
-if [ -d "$output/lib" ]; then patchelf --set-rpath "\$ORIGIN" "$output"/lib/*; fi
+find "$output" -type f -perm /111 | while read -r file; do
+    strip --strip-unneeded "$file"
+    patchelf --set-rpath "\$ORIGIN/$(realpath --canonicalize-missing --relative-to="$(dirname "$file")" "$output/lib")" "$file"
+done
 check_needed
 install -D --mode=0644 --target-directory="$output" "/builds/$id/NOTICE.md"
 mkdir "$used/builds"
