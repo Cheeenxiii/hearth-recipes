@@ -1,0 +1,42 @@
+name: Builds
+
+on:
+  pull_request:
+    paths: ["builds/**", ".github/workflows/builds.yml"]
+  push:
+    tags: ["*-*-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    name: Build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        program: [heroes-2, scummvm]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: builds/run.sh ${{ matrix.program }}
+
+  publish:
+    name: Publish
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Build the program that the tag names
+        run: builds/run.sh "${GITHUB_REF_NAME%-*-*}"
+      - name: Publish it with its sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes-file "builds/${GITHUB_REF_NAME%-*-*}/NOTICE.md" dist/*.tar.zst

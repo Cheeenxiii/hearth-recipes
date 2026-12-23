@@ -57,6 +57,8 @@ jobs:
       - run: tools/recipes.py check
       - name: Shell scripts of the recipes
         run: grep --recursive --files-with-matches --extended-regexp '^#!.*sh$' recipes | xargs --no-run-if-empty shellcheck
+      - name: Scripts of the builds
+        run: shellcheck builds/*.sh builds/*/build.sh
 
   # A project can replace or remove a file it published.
   verify:

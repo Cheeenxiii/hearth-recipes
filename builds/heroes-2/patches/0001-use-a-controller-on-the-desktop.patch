@@ -1,0 +1,18 @@
+diff --git a/src/engine/core.cpp b/src/engine/core.cpp
+index d50ca80..f477303 100644
+--- a/src/engine/core.cpp
++++ b/src/engine/core.cpp
+@@ -171,11 +171,8 @@ namespace System
+ 
+     CoreInitializer::CoreInitializer()
+     {
+-        std::set<SystemInitializationComponent> components{ SystemInitializationComponent::Audio, SystemInitializationComponent::Video };
+-
+-#if defined( TARGET_PS_VITA ) || defined( TARGET_NINTENDO_SWITCH )
+-        components.emplace( SystemInitializationComponent::GameController );
+-#endif
++        const std::set<SystemInitializationComponent> components{ SystemInitializationComponent::Audio, SystemInitializationComponent::Video,
++                                                                  SystemInitializationComponent::GameController };
+ 
+         if ( !initCoreInternally( components ) ) {
+             throw std::logic_error( "Core module initialization failed." );

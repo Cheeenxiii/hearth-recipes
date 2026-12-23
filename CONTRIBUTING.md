@@ -38,6 +38,18 @@ recipes/example-quest/
 - A line of the recipe whose reason cannot be guessed has a comment that gives it.
 - Raise `revision` with each change to a published recipe.
 
+## Build a program
+
+A build of our own is a directory of `builds/`: `build.sh`, `NOTICE.md`, which says what differs from the original, and `patches/`. A change is offered to the project first.
+
+```sh
+builds/run.sh <program>           # needs docker; writes dist/<program>.tar.zst and its sources
+```
+
+- Every source is pinned by its SHA-256, and the tools by a date of the Arch Linux Archive, the one of Hearth's image. Two builds of the same commit give the same bytes.
+- What a program needs and Hearth's image lacks is built with it. Nothing without a clear licence goes in.
+- Once the change is merged, the tag `<program>-<version>-<build>` publishes a release with the program and the exact sources of all it holds. The recipe comes after, in a pull request of its own.
+
 ## Check it
 
 ```sh

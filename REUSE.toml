@@ -5,3 +5,10 @@ path = ["**"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 The hearth-recipes authors"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# A change to a program has the licence of that program.
+[[annotations]]
+path = ["builds/heroes-2/patches/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2010-2026 fheroes2 team", "2026 The hearth-recipes authors"]
+SPDX-License-Identifier = "GPL-2.0-or-later"

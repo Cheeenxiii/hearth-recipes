@@ -1,0 +1,1 @@
+ScummVM 2026.4.0 by the [ScummVM team](https://www.scummvm.org), under the GPL-3.0-or-later. Its source is unchanged. This build has only the engines of the games it is for, Beneath a Steel Sky and Flight of the Amazon Queen, and holds neither game.
