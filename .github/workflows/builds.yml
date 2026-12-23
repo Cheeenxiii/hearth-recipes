@@ -3,8 +3,8 @@ name: Builds
 on:
   pull_request:
     paths: ["builds/**", ".github/workflows/builds.yml"]
-  push:
-    tags: ["*-*-*"]
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -78,4 +78,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           tar --extract --zstd --file dist/"${GITHUB_REF_NAME%-*-*}.tar.zst" ./NOTICE.md
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file NOTICE.md dist/*.tar.zst
+          gh release upload "$GITHUB_REF_NAME" dist/*.tar.zst
+          gh release edit "$GITHUB_REF_NAME" --notes-file NOTICE.md
