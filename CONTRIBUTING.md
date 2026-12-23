@@ -49,7 +49,7 @@ builds/run.sh <program>           # needs docker; writes dist/<program>.tar.zst 
 - `NOTICE.md` names the version, and says what differs from the original and which licences apply.
 - Every source is pinned by its SHA-256, and the tools by a date of the Arch Linux Archive, the one of Hearth's image. Two builds of the same commit give the same bytes.
 - What a program needs and Hearth's image lacks is built with it. What has no clear licence, or comes from a game, is left out of the program and of the sources published with it.
-- Once the change is merged, the tag `<program>-<version>-<build>` publishes a release with the program and the exact sources of all it holds. The recipe comes after, in a pull request of its own.
+- `version` holds the version of the program and the number of the build, as in `1.1.18-1`. Once the change is merged, a new `version` publishes the release `<program>-<version>`, with the program and the exact sources of all it holds. A change without one publishes nothing. If a build fails there, raise its number in the change that repairs it. The recipe comes after, in a pull request of its own.
 
 ## Check it
 
