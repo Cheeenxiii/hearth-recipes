@@ -9,7 +9,13 @@ A recipe is a short text file. It says where a project publishes its program, ho
 
 | Recipe | Program | What the player brings |
 |---|---|---|
+| [Beneath a Steel Sky](recipes/beneath-a-steel-sky/recipe.toml) | [ScummVM](https://www.scummvm.org) | Nothing |
 | [Diablo](recipes/diablo/recipe.toml) | [DevilutionX](https://github.com/diasurgical/devilutionX) | The game, or its free demo ([why it is an exception](CONTRIBUTING.md#what-belongs-here)) |
+| [Doom](recipes/doom/recipe.toml) | [Woof!](https://github.com/fabiangreffrath/woof) | The game |
+| [Doom II](recipes/doom-2/recipe.toml) | [Woof!](https://github.com/fabiangreffrath/woof) | The game |
+| [Flight of the Amazon Queen](recipes/flight-of-the-amazon-queen/recipe.toml) | [ScummVM](https://www.scummvm.org) | Nothing |
+| [Freedoom: Phase 1](recipes/freedoom-1/recipe.toml) | [Woof!](https://github.com/fabiangreffrath/woof) | Nothing |
+| [Freedoom: Phase 2](recipes/freedoom-2/recipe.toml) | [Woof!](https://github.com/fabiangreffrath/woof) | Nothing |
 | [Heroes of Might and Magic II](recipes/heroes-2/recipe.toml) | [fheroes2](https://github.com/ihhub/fheroes2) | The game |
 | [SuperTuxKart](recipes/supertuxkart/recipe.toml) | [SuperTuxKart](https://supertuxkart.net) | Nothing |
 | [The Elder Scrolls III: Morrowind](recipes/morrowind/recipe.toml) | [OpenMW](https://openmw.org) | The game |

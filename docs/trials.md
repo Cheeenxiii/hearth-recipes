@@ -10,11 +10,15 @@ For the first three, the controller was tried before the recipes were written, o
 | `supertuxkart` | Yes, up to the menu | Menus and driving, in the story mode | A whole race; the actions of the recipe |
 | `morrowind` | Yes, with OpenMW's free template, its files renamed as the game's | Menus, walking and looking, in the template | The game itself and its add-ons |
 
-The next one was started from the recipe, then played with the controller, with the console in French and the sound recorded.
+The next ones were started from the recipe, then played with the controller, with the console in French and the sound recorded.
 
 | Recipe | Played | Not tried |
 |---|---|---|
 | `heroes-2` | With the free demo, given an empty `HEROES2.EXE`: a new game, a hero moved on the map, a save, in French | The full game and its add-on; a town; a battle; loading a save; the videos; a second start |
+| `doom`, `doom-2` | With the files of Freedoom renamed as the game's: menus, playing, quitting | The games' own files |
+| `freedoom-1`, `freedoom-2` | Menus, playing; a save in Phase 1 | Loading a save; a whole level |
+| `beneath-a-steel-sky` | The introduction, the first room, a save made and loaded, in French | The other languages |
+| `flight-of-the-amazon-queen` | The introduction, the first rooms, a save made and loaded | A whole chapter |
 
 Not tried for any of them: a graphics card, the frame rate, a real controller, and Hearth itself. The sound and French were not tried either for the first three.
 
@@ -23,7 +27,5 @@ Not tried for any of them: a graphics card, the frame rate, a real controller, a
 - **SuperTuxKart** calls every player "Player": it reads the name from its own file only. Its official build brings an SDL that cannot draw on Wayland, so the recipe adds Arch Linux's.
 - **Morrowind** ended at once in a borderless window of the default size, 800x600. The recipe gives 1920x1080, whatever the screen. It also adds three X libraries of Arch Linux, which the official build needs and does not bring, and counts on Hearth's image for `libX11` and `libXext`.
 - **Heroes of Might and Magic II**, as GOG sells it, keeps its videos in a CD image, which the recipe does not open: the game has none.
-
-## Withdrawn
-
-- **Doom, Doom II, Freedoom: Phase 1 and Phase 2** used UZDoom's official build. Its `game_widescreen_gfx.pk3` holds the original games' own pictures, widened. The `license.md` inside calls them derivative works of the games, and limits them to those games. They need a build without them.
+- **Doom, Doom II and Freedoom** have menus in English only, whatever the console's language.
+- **Beneath a Steel Sky** has French texts and English voices. It and **Flight of the Amazon Queen**, in English only, are played with a pointer that the left stick moves.

@@ -1,0 +1,45 @@
+format = 1
+id = "beneath-a-steel-sky"
+revision = 1
+type = "game"
+title = "Beneath a Steel Sky"
+version = "1.2"
+network = false
+licence = "GPL-3.0-or-later AND LGPL-2.1-or-later AND OFL-1.1 AND BSD-3-Clause AND LicenseRef-Beneath-a-Steel-Sky"
+sources = "https://github.com/Cheeenxiii/hearth-recipes/releases/tag/scummvm-2026.4.0-2"
+build = "modified"
+builder = "Hearth recipes"
+
+# The game's archive has an earlier sky.cpt, which would come first in the game's directory:
+# the settings name the program's data as that directory, and this adds the game's files.
+# ScummVM made its sky.cpt from the game's, whose licence allows sharing changed versions.
+exec = ["{program}/scummvm", "--fullscreen", "--extrapath={program}/game", "--language={language}", "sky"]
+
+[[download]]
+url = "https://github.com/Cheeenxiii/hearth-recipes/releases/download/scummvm-2026.4.0-2/scummvm.tar.zst"
+size = 13687232
+sha256 = "f743b3c48542e8f86d8dd85c636eb6b539f43b440f81f4a1d0a8a5b675382c10"
+kind = "tar"
+unpacked = 60000000
+
+# The game, which its rights holders have released for free.
+[[download]]
+url = "https://downloads.scummvm.org/frs/extras/Beneath%20a%20Steel%20Sky/bass-cd-1.2.zip"
+size = 69377781
+sha256 = "53209b9400eab6fd7fa71518b2f357c8de75cfeaa5ba57024575ab79cc974593"
+kind = "zip"
+unpacked = 90000000
+root = "bass-cd-1.2"
+into = "game"
+from = "Revolution Software"
+licence = "LicenseRef-Beneath-a-Steel-Sky"
+sources = "https://www.scummvm.org/games/#games-sky"
+
+[settings.language]
+other = "en"
+de = "de"
+es = "es"
+fr = "fr"
+it = "it"
+pt = "br"
+sv = "sv"

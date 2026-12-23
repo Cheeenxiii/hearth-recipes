@@ -1,0 +1,32 @@
+format = 1
+id = "flight-of-the-amazon-queen"
+revision = 1
+type = "game"
+title = "Flight of the Amazon Queen"
+version = "1.1"
+network = false
+licence = "GPL-3.0-or-later AND LGPL-2.1-or-later AND OFL-1.1 AND BSD-3-Clause AND LicenseRef-Beneath-a-Steel-Sky"
+sources = "https://github.com/Cheeenxiii/hearth-recipes/releases/tag/scummvm-2026.4.0-2"
+build = "modified"
+builder = "Hearth recipes"
+
+exec = ["{program}/scummvm", "--fullscreen", "queen"]
+
+[[download]]
+url = "https://github.com/Cheeenxiii/hearth-recipes/releases/download/scummvm-2026.4.0-2/scummvm.tar.zst"
+size = 13687232
+sha256 = "f743b3c48542e8f86d8dd85c636eb6b539f43b440f81f4a1d0a8a5b675382c10"
+kind = "tar"
+unpacked = 60000000
+
+# The game, which its rights holders have released for free.
+[[download]]
+url = "https://downloads.scummvm.org/frs/extras/Flight%20of%20the%20Amazon%20Queen/FOTAQ_Talkie-1.1.zip"
+size = 33744817
+sha256 = "a25cdd5e003a0a5e402af99b218cc7ea81ad032cb36b8c05df3bd1167038d8a8"
+kind = "zip"
+unpacked = 90000000
+into = "game"
+from = "John Passfield and Steven Stamatiadis"
+licence = "LicenseRef-Flight-of-the-Amazon-Queen"
+sources = "https://www.scummvm.org/games/#games-queen"
