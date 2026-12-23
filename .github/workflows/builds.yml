@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# With pipefail, unlike the default.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   programs:
     name: List
