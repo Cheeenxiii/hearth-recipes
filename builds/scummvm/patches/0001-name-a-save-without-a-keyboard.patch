@@ -1,0 +1,61 @@
+Subject: Name a save without a keyboard
+Date: 2026-12-23
+
+Both games ask for the name of a new save, and save nothing without one. A
+player who only has a controller cannot type it: the save gets the date as its
+name. Not offered to the project yet.
+
+--- a/engines/queen/journal.cpp
++++ b/engines/queen/journal.cpp
+@@ -39,6 +39,13 @@
+ 
+ namespace Queen {
+ 
++// The name of a new save, for players without a keyboard.
++static Common::String currentDate() {
++	TimeDate now;
++	g_system->getTimeAndDate(now);
++	return Common::String::format("%04d-%02d-%02d %02d.%02d", now.tm_year + 1900, now.tm_mon + 1, now.tm_mday, now.tm_hour, now.tm_min);
++}
++
+ Journal::Journal(QueenEngine *vm)
+ 	: _vm(vm) {
+ 	_currentSavePage = 0;
+@@ -332,7 +339,10 @@
+ 			enterYesNoPanelMode(zoneNum, TXT_REVIEW_ENTRY);
+ 			break;
+ 		case ZN_MAKE_ENTRY:
+-			initTextField(_saveDescriptions[_currentSavePage * 10 + _currentSaveSlot]);
++			if (_saveDescriptions[_currentSavePage * 10 + _currentSaveSlot][0])
++				initTextField(_saveDescriptions[_currentSavePage * 10 + _currentSaveSlot]);
++			else
++				initTextField(currentDate().c_str());
+ 			enterYesNoPanelMode(zoneNum, TXT_MAKE_ENTRY);
+ 			break;
+ 		case ZN_CLOSE:
+--- a/engines/sky/control.cpp
++++ b/engines/sky/control.cpp
+@@ -53,6 +53,13 @@
+ 
+ namespace Sky {
+ 
++// The name of a new save, for players without a keyboard.
++static Common::String currentDate() {
++	TimeDate now;
++	g_system->getTimeAndDate(now);
++	return Common::String::format("%04d-%02d-%02d %02d.%02d", now.tm_year + 1900, now.tm_mon + 1, now.tm_mday, now.tm_hour, now.tm_min);
++}
++
+ ConResource::ConResource(void *pSpData, uint32 pNSprites, uint32 pCurSprite, uint16 pX, uint16 pY, uint32 pText, uint8 pOnClick, OSystem *system, uint8 *screen) {
+ 	_spriteData = (DataFileHeader *)pSpData;
+ 	_numSprites = pNSprites;
+@@ -1961,6 +1968,9 @@
+ 				if (_mouseClicked && lookList[cnt]->_onClick) {
+ 					_mouseClicked = false;
+ 
++					if (lookList[cnt]->_onClick == SAVE_A_GAME && dirtyBufStr.empty())
++						dirtyBufStr = currentDate();
++
+ 					if (lookList[cnt]->_onClick != SAVE_A_GAME
+ 					    || (lookList[cnt]->_onClick == SAVE_A_GAME && dirtyBufStr != "")) {
+ 						// The save button will not animate for an empty string save name

@@ -28,6 +28,7 @@ fetch scummvm https://downloads.scummvm.org/frs/scummvm/2026.4.0/scummvm-2026.4.
     'engines/!(sky|queen|scumm)/' 'engines/scumm/!(configure.engine)' \
     'dists/!(engine-data)/' 'dists/engine-data/!(README|*.mk|sky.cpt|encoding.dat|fonts|fonts.dat)' \
     'devtools/!(create_translations|create_encoding|skycpt)/' doc
+patch --strip=1 --input=/builds/scummvm/patches/0001-name-a-save-without-a-keyboard.patch
 licences scummvm COPYING COPYRIGHT LICENSES/*
 cp /builds/scummvm/beneath-a-steel-sky.txt "$output/licences"
 # The program finds its data where Hearth puts it.

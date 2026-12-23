@@ -94,7 +94,7 @@ check_needed() {
     find "$output" -type f -perm /111 | while read -r file; do
         for needed in $(patchelf --print-needed "$file"); do
             case $needed in
-                libc.so.6 | libm.so.6 | ld-linux-x86-64.so.2) ;;
+                libc.so.6 | libm.so.6 | libmvec.so.1 | ld-linux-x86-64.so.2) ;;
                 *) test -f "$output/lib/$needed" || { echo "$file needs $needed" >&2; return 1; } ;;
             esac
         done

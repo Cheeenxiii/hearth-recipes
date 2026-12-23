@@ -13,6 +13,12 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2010-2026 fheroes2 team", "2026 The hearth-recipes authors"]
 SPDX-License-Identifier = "GPL-2.0-or-later"
 
+[[annotations]]
+path = ["builds/scummvm/patches/**"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2003-2026 The ScummVM Team", "2026 The hearth-recipes authors"]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # The licence of the free release of the game, copied from it.
 [[annotations]]
 path = ["builds/scummvm/beneath-a-steel-sky.txt"]
