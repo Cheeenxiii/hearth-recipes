@@ -2,7 +2,7 @@
 # Woof!, from the sources that Debian publishes: it checked the licence of each
 # file, and left out those without one. The texts of Chex Quest go too.
 
-install_tools wayland wayland-protocols libxkbcommon mesa libglvnd pipewire python diffutils
+install_tools wayland wayland-protocols libxkbcommon mesa libglvnd pipewire python diffutils strip-nondeterminism
 
 sdl3
 ogg_vorbis_flac
@@ -42,6 +42,8 @@ licence_texts CC0-1.0 CC-BY-3.0 CC-BY-SA-3.0 CC-BY-SA-4.0
 cp /LICENSE "$output/licences/GPL-3.0-or-later.txt"
 cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$prefix" -DWITH_XMP=OFF -DWITH_DISCORD_RPC=OFF
 cmake --build build --target woof woof-base
+# CMake writes the time of the build in it.
+/usr/bin/vendor_perl/strip-nondeterminism --type zip build/src/woof.pk3
 
 install -D --target-directory="$output" build/src/woof
 install -D --mode=0644 --target-directory="$output" build/src/woof.pk3
