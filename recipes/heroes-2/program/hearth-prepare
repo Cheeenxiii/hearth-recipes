@@ -1,11 +1,34 @@
 #!/bin/sh
-# Shows the folders of the player's copy to the engine under the names it looks for.
+# Shows the player's copy to the engine under the names it looks for.
 set -eu
 copy=$1
-data=$HOME/.local/share/fheroes2
-mkdir -p "$data"
-for name in anim data maps music; do
-    found=$(find "$copy" -maxdepth 2 -type d -iname "$name" | sort | head -n 1)
-    if [ -n "$found" ]; then ln -s "$found" "$data/$name"; fi
+shown=$HOME/.local/share/fheroes2
+
+# folder PARENT NAME: the folder of that name in the parent, in capitals or not.
+folder() {
+    find "$1" -mindepth 1 -maxdepth 1 -type d -iname "$2" | sort | head -n 1
+}
+
+data=$(folder "$copy" data)
+if [ -z "$data" ] || [ -z "$(find "$data" -maxdepth 1 -iname heroes2.agg)" ]; then
+    echo "This folder does not hold the game." >&2
+    exit 1
+fi
+
+mkdir -p "$shown/maps" "$shown/heroes2"
+ln -s "$data" "$shown/data"
+for name in anim anim2 music; do
+    found=$(folder "$copy" "$name")
+    if [ -n "$found" ]; then ln -s "$found" "$shown/$name"; fi
 done
-[ -n "$(find "$data/data/" -maxdepth 1 -iname heroes2.agg)" ] || { echo "This folder does not hold the game." >&2; exit 1; }
+
+# The CD keeps its videos in HEROES2/ANIM.
+disc=$(folder "$copy" heroes2)
+if [ -n "$disc" ]; then
+    found=$(folder "$disc" anim)
+    if [ -n "$found" ]; then ln -s "$found" "$shown/heroes2/anim"; fi
+fi
+
+# The folder stays the player's own, for the maps they draw.
+maps=$(folder "$copy" maps)
+if [ -n "$maps" ]; then find "$maps" -maxdepth 1 -type f -exec ln -s {} "$shown/maps" \;; fi

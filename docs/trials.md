@@ -14,14 +14,15 @@ The next one was started from the recipe, then played with the controller, with 
 
 | Recipe | Played | Not tried |
 |---|---|---|
-| `heroes-2` | With the free demo, given an empty `HEROES2.EXE`: the menus, in French, up to a new game | The full game; a whole map |
+| `heroes-2` | With the free demo, given an empty `HEROES2.EXE`: a new game, a hero moved on the map, a save, in French | The full game and its add-on; a town; a battle; loading a save; the videos; a second start |
 
-Not tried for any of them: a graphics card, the frame rate, a real controller, and Hearth itself. For the first three, neither the sound nor French.
+Not tried for any of them: a graphics card, the frame rate, a real controller, and Hearth itself. The sound and French were not tried either for the first three.
 
 ## Known limits
 
 - **SuperTuxKart** calls every player "Player": it reads the name from its own file only. Its official build brings an SDL that cannot draw on Wayland, so the recipe adds Arch Linux's.
 - **Morrowind** ended at once in a borderless window of the default size, 800x600. The recipe gives 1920x1080, whatever the screen. It also adds three X libraries of Arch Linux, which the official build needs and does not bring, and counts on Hearth's image for `libX11` and `libXext`.
+- **Heroes of Might and Magic II**, as GOG sells it, keeps its videos in a CD image, which the recipe does not open: the game has none.
 
 ## Withdrawn
 
