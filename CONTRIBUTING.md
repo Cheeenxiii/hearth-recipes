@@ -19,11 +19,11 @@ A program that is mature, that its project publishes, and that can be used with 
 
 ## Contested recipes
 
-Whoever holds rights to something a recipe points to can [open an issue](https://github.com/Cheeenxiii/hearth-recipes/issues/new?template=contest.md). The recipe is taken out first and discussed after. The owner of this repository answers for what it lists.
+Whoever holds rights to something a recipe points to can [open an issue](https://github.com/hearth-console/hearth-recipes/issues/new?template=contest.md). The recipe is taken out first and discussed after. The owner of this repository answers for what it lists.
 
 ## Write a recipe
 
-The format is described in Hearth's [ADR 0041](https://github.com/Cheeenxiii/hearth/blob/main/docs/adr/0041-recipes.md). A recipe is a directory of `recipes/`, named by its `id`:
+The format is described in Hearth's [ADR 0041](https://github.com/hearth-console/hearth/blob/main/docs/adr/0041-recipes.md). A recipe is a directory of `recipes/`, named by its `id`:
 
 ```
 recipes/example-quest/
