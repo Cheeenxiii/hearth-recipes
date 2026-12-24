@@ -1,6 +1,6 @@
 format = 1
 id = "freedoom-2"
-revision = 3
+revision = 4
 type = "game"
 title = "Freedoom: Phase 2"
 version = "0.13.0"
@@ -8,7 +8,7 @@ network = false
 licence = "GPL-3.0-or-later AND CC-BY-3.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND CC0-1.0 AND BSD-3-Clause AND LicenseRef-GeneralUser-GS"
 sources = "https://github.com/hearth-console/hearth-recipes/releases/tag/woof-16.0.0-1"
 build = "modified"
-builder = "Hearth recipes"
+builder = "Community recipes"
 
 exec = ["{program}/woof", "-iwad", "{program}/freedoom/freedoom2.wad"]
 

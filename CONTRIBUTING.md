@@ -37,6 +37,7 @@ recipes/example-quest/
 - Every download names one version. An address whose file changes is refused.
 - The game must open full screen, without a launcher, a question about the network or a name to type.
 - A download that the project does not publish says who does, with its licence and its sources.
+- The `builder` of our own builds is `Community recipes`. Hearth keeps its name, and the ids that start with `hearth-`, for its own apps.
 - A line of the recipe whose reason cannot be guessed has a comment that gives it.
 - Raise `revision` with each change to a published recipe.
 
