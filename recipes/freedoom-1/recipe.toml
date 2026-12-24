@@ -1,19 +1,19 @@
 format = 1
 id = "freedoom-1"
-revision = 2
+revision = 3
 type = "game"
 title = "Freedoom: Phase 1"
 version = "0.13.0"
 network = false
 licence = "GPL-3.0-or-later AND CC-BY-3.0 AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND CC0-1.0 AND BSD-3-Clause AND LicenseRef-GeneralUser-GS"
-sources = "https://github.com/Cheeenxiii/hearth-recipes/releases/tag/woof-16.0.0-1"
+sources = "https://github.com/hearth-console/hearth-recipes/releases/tag/woof-16.0.0-1"
 build = "modified"
 builder = "Hearth recipes"
 
 exec = ["{program}/woof", "-iwad", "{program}/freedoom/freedoom1.wad"]
 
 [[download]]
-url = "https://github.com/Cheeenxiii/hearth-recipes/releases/download/woof-16.0.0-1/woof.tar.zst"
+url = "https://github.com/hearth-console/hearth-recipes/releases/download/woof-16.0.0-1/woof.tar.zst"
 size = 36432022
 sha256 = "b75ea5ec8052c5a32c8036be8dc6719333669fe23cf5f2f3b2a7a4d1a180a2c9"
 kind = "tar"

@@ -1,12 +1,12 @@
 format = 1
 id = "beneath-a-steel-sky"
-revision = 1
+revision = 2
 type = "game"
 title = "Beneath a Steel Sky"
 version = "1.2"
 network = false
 licence = "GPL-3.0-or-later AND LGPL-2.1-or-later AND OFL-1.1 AND BSD-3-Clause AND LicenseRef-Beneath-a-Steel-Sky"
-sources = "https://github.com/Cheeenxiii/hearth-recipes/releases/tag/scummvm-2026.4.0-2"
+sources = "https://github.com/hearth-console/hearth-recipes/releases/tag/scummvm-2026.4.0-2"
 build = "modified"
 builder = "Hearth recipes"
 
@@ -16,7 +16,7 @@ builder = "Hearth recipes"
 exec = ["{program}/scummvm", "--fullscreen", "--extrapath={program}/game", "--language={language}", "sky"]
 
 [[download]]
-url = "https://github.com/Cheeenxiii/hearth-recipes/releases/download/scummvm-2026.4.0-2/scummvm.tar.zst"
+url = "https://github.com/hearth-console/hearth-recipes/releases/download/scummvm-2026.4.0-2/scummvm.tar.zst"
 size = 13687232
 sha256 = "f743b3c48542e8f86d8dd85c636eb6b539f43b440f81f4a1d0a8a5b675382c10"
 kind = "tar"
