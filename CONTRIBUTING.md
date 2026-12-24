@@ -13,6 +13,8 @@ A program that is mature, that its project publishes, and that can be used with 
 - a recipe that names the files of a console game;
 - an address where the files of a commercial game could be found.
 
+**Facts about a game are not its data.** A program that reads the player's saves may carry the lists it needs to understand them: the names of creatures, moves, items and places, their values, and where each is found, whatever the layout of these lists. What was made or written for the game is its data: pictures, sounds, maps, dialogue, descriptions and sentences, code, and any file that a game or its maker gave out, such as the gift of an event. A program that comes with a library of both leaves the second kind out of its build.
+
 **Exceptions** are for code reconstructed by hand from the original's, which is neither written independently nor released. Each is named here with its reason:
 
 - `diablo`: DevilutionX continues Devilution, whose authors rebuilt the source of the game by hand, with the help of debugging information its publishers had left in two releases. It asks the player for the game's own files, and its licence allows sharing it only free of charge and for no commercial purpose. Its build also holds pictures that the project's artists drew to continue the game's screens on a wide display; none of the game's own is among them. The rights holder has given no permission that we know of: the recipe goes at their first request.
