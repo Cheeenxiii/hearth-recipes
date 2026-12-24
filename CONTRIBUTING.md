@@ -13,7 +13,7 @@ A program that is mature, that its project publishes, and that can be used with 
 - a recipe that names the files of a console game;
 - an address where the files of a commercial game could be found.
 
-**Facts about a game are not its data.** A program that reads the player's saves may carry the lists it needs to understand them: the names of creatures, moves, items and places, their values, and where each is found, whatever the layout of these lists. What was made or written for the game is its data: pictures, sounds, maps, dialogue, descriptions and sentences, code, and any file that a game or its maker gave out, such as the gift of an event. A program that comes with a library of both leaves the second kind out of its build.
+**Lists of facts, for a program that reads saves.** Such a program may carry the lists it needs to understand them: the names of creatures, moves, items and places, their values, and where each is found, even where a list keeps the layout it has in the game. This holds for no other kind of program, and for nothing else made or written for the game: pictures, sounds, maps, dialogue, descriptions and sentences, code, and any file that a game or its maker gave out, such as the gift of an event. A program built on a library that holds some of these leaves them out of its build and of the sources published with it.
 
 **Exceptions** are for code reconstructed by hand from the original's, which is neither written independently nor released. Each is named here with its reason:
 
