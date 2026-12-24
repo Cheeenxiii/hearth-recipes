@@ -91,6 +91,11 @@ def one_of(value, words, where):
 
 def identifier(value, where):
     need(isinstance(value, str) and ID.fullmatch(value), f"{where} is not valid")
+
+
+def own_identifier(value, where):
+    """An id known outside the recipe, that is not one of those kept for Hearth's own apps."""
+    identifier(value, where)
     need(not value.startswith("hearth-"), f"{where} starts with hearth-, kept for Hearth's own apps")
 
 
@@ -212,7 +217,7 @@ def check(directory):
         raise Invalid(f"recipe.toml cannot be read: {error}") from error
     keys(recipe, REQUIRED, OPTIONAL, "the recipe")
     need(type(recipe["format"]) is int and recipe["format"] == 1, "the format is not 1")
-    identifier(recipe["id"], "the id")
+    own_identifier(recipe["id"], "the id")
     need(recipe["id"] == directory.name, "the id is not the name of the directory")
     positive(recipe["revision"], "the revision")
     one_of(recipe["type"], {"game", "app"}, "the type, in this repository,")
@@ -260,7 +265,7 @@ def check(directory):
         need(all(isinstance(word, str) for word in words.values()), f"settings.{name} has a word that is not a string")
     if "shared" in recipe:
         keys(recipe["shared"], {"id", "title", "place"}, set(), "shared")
-        identifier(recipe["shared"]["id"], "shared.id")
+        own_identifier(recipe["shared"]["id"], "shared.id")
         text(recipe["shared"]["title"], "shared.title")
         plain_path(recipe["shared"]["place"], "shared.place")
         need(recipe["shared"]["place"].startswith("home/"), "shared.place is not under home")
