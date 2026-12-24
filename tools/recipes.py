@@ -79,12 +79,19 @@ def name_text(value, where):
     need(not any(unicodedata.category(one) in {"Cc", "Cf"} for one in value), f"{where} has invisible characters")
 
 
+def author(value, where):
+    """Whoever made a part, by a name that is not kept for Hearth's own apps."""
+    name_text(value, where)
+    need("hearth" not in value.casefold(), f"{where} has the name of Hearth, kept for its own apps")
+
+
 def one_of(value, words, where):
     need(isinstance(value, str) and value in words, f"{where} is not one of {', '.join(sorted(words))}")
 
 
 def identifier(value, where):
     need(isinstance(value, str) and ID.fullmatch(value), f"{where} is not valid")
+    need(not value.startswith("hearth-"), f"{where} starts with hearth-, kept for Hearth's own apps")
 
 
 def text(value, where):
@@ -136,7 +143,7 @@ def check_download(download, where):
         need(not {"name", "executable"} & download.keys(), f"{where} is an archive, with keys of one file")
     if PUBLISHER & download.keys():
         need(PUBLISHER <= download.keys(), f"{where} needs all of from, licence and sources, or none")
-        name_text(download["from"], f"{where}.from")
+        author(download["from"], f"{where}.from")
         licence(download["licence"], f"{where}.licence")
         https(download["sources"], f"{where}.sources")
     for key in {"root", "into", "inner"} & download.keys():
@@ -217,7 +224,7 @@ def check(directory):
     one_of(recipe["build"], {"official", "rebuilt", "modified"}, "the build")
     need((recipe["build"] == "official") == ("builder" not in recipe), "a build of our own, and no other, has a builder")
     if "builder" in recipe:
-        name_text(recipe["builder"], "the builder")
+        author(recipe["builder"], "the builder")
     if "cover" in recipe:
         plain_path(recipe["cover"], "the cover")
 

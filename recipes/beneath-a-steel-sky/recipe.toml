@@ -1,6 +1,6 @@
 format = 1
 id = "beneath-a-steel-sky"
-revision = 2
+revision = 3
 type = "game"
 title = "Beneath a Steel Sky"
 version = "1.2"
@@ -8,7 +8,7 @@ network = false
 licence = "GPL-3.0-or-later AND LGPL-2.1-or-later AND OFL-1.1 AND BSD-3-Clause AND LicenseRef-Beneath-a-Steel-Sky"
 sources = "https://github.com/hearth-console/hearth-recipes/releases/tag/scummvm-2026.4.0-2"
 build = "modified"
-builder = "Hearth recipes"
+builder = "Community recipes"
 
 # The game's archive has an earlier sky.cpt, which would come first in the game's directory:
 # the settings name the program's data as that directory, and this adds the game's files.

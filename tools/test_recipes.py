@@ -65,6 +65,8 @@ class RecipeTest(unittest.TestCase):
             ('"--name={player}"', '"{player}"', "argument alone"),
             ('["{program}/bin/quest"', '["/usr/bin/quest"', "does not start a program"),
             ('build = "official"', 'build = "modified"', "has a builder"),
+            ('build = "official"', 'build = "rebuilt"\nbuilder = "HEARTH team"', "the name of Hearth"),
+            ('id = "original"', 'id = "hearth-original"', "starts with hearth-"),
             ('kind = "tar"', 'kind = "tar"\nroot = "../quest"', "not a plain relative path"),
             ('"{program}/bin/quest"', '"{program}/../quest"', "not a plain relative path"),
             ('"--data"', '"--data={program"', "a brace alone"),
