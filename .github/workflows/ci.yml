@@ -67,7 +67,6 @@ jobs:
   # A project can replace or remove a file it published.
   verify:
     name: Downloads
-    needs: check
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -75,6 +74,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/hearth-recipe
+          key: hearth-recipe-${{ hashFiles('tools/hearth-recipe') }}
       - run: sudo apt-get update && sudo apt-get install --yes libarchive-tools squashfs-tools
       - name: Download and lay out the recipes that changed, or all of them
         env:

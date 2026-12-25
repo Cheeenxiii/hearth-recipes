@@ -26,9 +26,10 @@ jobs:
       - run: >-
           cargo install --locked --git https://github.com/hearth-console/hearth --branch main
           --root "$RUNNER_TEMP/hearth" hearth-recipe-tool
-      - run: '"$RUNNER_TEMP/hearth/bin/hearth-recipe" check recipes/*'
+      - id: check
+        run: '"$RUNNER_TEMP/hearth/bin/hearth-recipe" check recipes/*'
       - name: Open an issue, once
-        if: failure()
+        if: failure() && steps.check.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

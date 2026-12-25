@@ -1,4 +1,3 @@
-import contextlib
 import hashlib
 import io
 import shutil
@@ -6,6 +5,7 @@ import tarfile
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import downloads
 
@@ -30,10 +30,8 @@ class DownloadsTest(unittest.TestCase):
     def write(self, text):
         (self.directory / "recipe.toml").write_text(text, encoding="utf-8")
 
-    @contextlib.contextmanager
     def refused(self, reason):
-        with self.assertRaisesRegex(downloads.Invalid, reason):
-            yield
+        return self.assertRaisesRegex(downloads.Invalid, reason)
 
     def verify(self, *members, unpacked=60):
         data = io.BytesIO()
@@ -73,6 +71,19 @@ class DownloadsTest(unittest.TestCase):
         self.write(RECIPE.replace("org/quest-1.4.0", "org/latest/quest"))
         with self.refused("changes with each release"):
             downloads.verify(self.directory, self.root)
+
+    def test_what_an_address_brings(self):
+        def fetched(size, sha256, data=b"quest"):
+            opener = mock.Mock(open=mock.Mock(return_value=io.BytesIO(data)))
+            with mock.patch("downloads.build_opener", return_value=opener):
+                downloads.fetch({"url": "https://example.org/quest", "size": size, "sha256": sha256}, self.root / "quest")
+
+        digest = hashlib.sha256(b"quest").hexdigest()
+        fetched(5, digest)
+        fetched(5, digest.upper())
+        for reason, size, sha256 in [("larger than", 4, digest), ("has 5 bytes", 6, digest), ("has the SHA-256", 5, "0" * 64)]:
+            with self.subTest(reason), self.refused(reason):
+                fetched(size, sha256)
 
     def test_a_redirection_stays_on_https(self):
         with self.refused("leaves https"):

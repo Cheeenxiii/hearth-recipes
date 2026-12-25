@@ -3,7 +3,7 @@
 
     downloads.py [ID...]
 
-The recipes themselves are checked first, by tools/hearth-recipe.
+A recipe that tools/hearth-recipe refuses is not downloaded.
 """
 
 import argparse
@@ -17,7 +17,8 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-RECIPES = Path(__file__).resolve().parent.parent / "recipes"
+TOOLS = Path(__file__).resolve().parent
+RECIPES = TOOLS.parent / "recipes"
 MAX_ENTRIES = 65535
 
 
@@ -50,7 +51,7 @@ def fetch(download, target):
             digest.update(block)
             file.write(block)
     need(size == download["size"], f"{download['url']} has {size} bytes")
-    need(digest.hexdigest() == download["sha256"], f"{download['url']} has the SHA-256 {digest.hexdigest()}")
+    need(digest.hexdigest() == download["sha256"].lower(), f"{download['url']} has the SHA-256 {digest.hexdigest()}")
 
 
 def measure(directory):
@@ -116,7 +117,7 @@ def verify(directory, downloads):
     program = {}
     for download in recipe["download"]:
         need("/latest/" not in download["url"], f"{download['url']} changes with each release")
-        archive = downloads / download["sha256"]
+        archive = downloads / download["sha256"].lower()
         if not archive.exists():
             partial = downloads / "partial"
             fetch(download, partial)
@@ -153,6 +154,9 @@ def main():
     failed = False
     with tempfile.TemporaryDirectory(prefix="hearth-recipes-") as downloads:
         for directory in directories:
+            if subprocess.run([TOOLS / "hearth-recipe", "check", directory], stdout=subprocess.DEVNULL).returncode != 0:
+                failed = True
+                continue
             try:
                 verify(directory, Path(downloads))
             except (Invalid, OSError) as error:
