@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs Hearth's own tool for recipes, so that this repository accepts what the console reads.
+# It is built once from the commit of Hearth named here.
+set -eu
+
+revision=0e080066bf4ffc381261d547667cfc4fd6ece242
+
+root=${XDG_CACHE_HOME:-$HOME/.cache}/hearth-recipe/$revision
+if [ ! -x "$root/bin/hearth-recipe" ]; then
+    cargo install --locked --git https://github.com/hearth-console/hearth --rev "$revision" --root "$root" \
+        hearth-recipe-tool
+fi
+exec "$root/bin/hearth-recipe" "$@"

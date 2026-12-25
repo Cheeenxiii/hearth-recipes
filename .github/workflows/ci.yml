@@ -49,16 +49,20 @@ jobs:
   check:
     name: Recipes and tools
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/hearth-recipe
+          key: hearth-recipe-${{ hashFiles('tools/hearth-recipe') }}
+      - run: tools/hearth-recipe check recipes/*
       - run: sudo apt-get update && sudo apt-get install --yes libarchive-tools
       - run: python3 -m unittest discover tools
-      - run: tools/recipes.py check
       - name: Shell scripts of the recipes
         run: grep --recursive --files-with-matches --extended-regexp '^#!.*sh$' recipes | xargs --no-run-if-empty shellcheck
-      - name: Scripts of the builds
-        run: shellcheck builds/*.sh builds/*/build.sh
+      - name: Scripts of the builds and the tools
+        run: shellcheck builds/*.sh builds/*/build.sh tools/hearth-recipe
 
   # A project can replace or remove a file it published.
   verify:
@@ -70,6 +74,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/hearth-recipe
+          key: hearth-recipe-${{ hashFiles('tools/hearth-recipe') }}
       - run: sudo apt-get update && sudo apt-get install --yes libarchive-tools squashfs-tools
       - name: Download and lay out the recipes that changed, or all of them
         env:
@@ -78,7 +86,7 @@ jobs:
           if [ -n "$BASE" ] && git diff --quiet "$BASE...HEAD" -- tools .github; then
             git diff --name-only "$BASE...HEAD" -- recipes | cut --delimiter=/ --fields=2 | sort --unique |
               while read -r id; do if [ -d "recipes/$id" ]; then printf '%s\n' "$id"; fi; done |
-              xargs --no-run-if-empty tools/recipes.py verify --
+              xargs --no-run-if-empty tools/downloads.py --
           else
-            tools/recipes.py verify
+            tools/downloads.py
           fi

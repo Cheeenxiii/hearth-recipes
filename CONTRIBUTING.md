@@ -25,7 +25,7 @@ Whoever holds rights to something a recipe points to can [open an issue](https:/
 
 ## Write a recipe
 
-The format is described in Hearth's [ADR 0041](https://github.com/hearth-console/hearth/blob/main/docs/adr/0041-recipes.md). A recipe is a directory of `recipes/`, named by its `id`:
+The format is described [by Hearth](https://github.com/hearth-console/hearth/blob/main/protocols/recipe.md), whose own tool checks it. A recipe is a directory of `recipes/`, named by its `id`:
 
 ```
 recipes/example-quest/
@@ -57,9 +57,9 @@ builds/run.sh <program>           # needs docker; writes dist/<program>.tar.zst 
 ## Check it
 
 ```sh
-tools/recipes.py check            # the format, without the network
-tools/recipes.py verify <id>      # downloads everything; needs bsdtar and unsquashfs
-tools/recipes.py pack dist        # writes the .hearth-recipe archives
+tools/hearth-recipe check recipes/<id>               # the recipe, as the console reads it; needs Rust
+tools/hearth-recipe pack --output dist recipes/<id>  # writes the .hearth-recipe archive
+tools/downloads.py <id>                              # downloads everything; needs bsdtar and unsquashfs
 python3 -m unittest discover tools
 reuse lint
 ```
