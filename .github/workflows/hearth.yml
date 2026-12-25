@@ -1,0 +1,41 @@
+name: Hearth's main
+
+# The recipes are checked with the pinned commit of Hearth in CI, and here with today's.
+on:
+  schedule:
+    - cron: "47 0 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: hearth-main
+
+jobs:
+  check:
+    name: Recipes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: >-
+          cargo install --locked --git https://github.com/hearth-console/hearth --branch main
+          --root "$RUNNER_TEMP/hearth" hearth-recipe-tool
+      - run: '"$RUNNER_TEMP/hearth/bin/hearth-recipe" check recipes/*'
+      - name: Open an issue, once
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Hearth's main no longer accepts these recipes
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --state open --limit 200 --json title --jq 'map(select(.title == env.TITLE)) | length')
+          if [ "$open" -eq 0 ]; then
+            gh issue create --title "$TITLE" --body "First seen in [this run]($RUN)."
+          fi
